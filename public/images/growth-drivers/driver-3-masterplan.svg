@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <radialGradient id="wash-3" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="65%" stop-color="#F5EFE2"/>
+      <stop offset="100%" stop-color="#E9DEC9"/>
+    </radialGradient>
+    <clipPath id="clip-3">
+      <circle cx="100" cy="100" r="94"/>
+    </clipPath>
+  </defs>
+  <circle cx="100" cy="100" r="98" fill="#FFFCF6" stroke="#DFCFB2" stroke-width="2"/>
+  <g clip-path="url(#clip-3)">
+    <circle cx="100" cy="100" r="94" fill="url(#wash-3)"/>
+    
+    <circle cx="100" cy="100" r="66" fill="#E6DEC9" fill-opacity="0.55" stroke="#B79A6B" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <path d="M35 128 L100 92 L165 128 L100 164 Z" fill="#B7C9AE" fill-opacity="0.7"/>
+    <rect x="68" y="82" width="18" height="44" rx="2" fill="#203756" fill-opacity="0.85"/>
+    <rect x="92" y="64" width="22" height="62" rx="2" fill="#203756"/>
+    <rect x="120" y="90" width="16" height="36" rx="2" fill="#B79A6B"/>
+    <line x1="36" y1="138" x2="164" y2="138" stroke="#FAF8F3" stroke-width="3"/>
+  
+  </g>
+</svg>
