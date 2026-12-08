@@ -46,7 +46,7 @@ export const PROJECTS: Project[] = [
     category: "Township",
     status: "Ongoing",
     description:
-      "Placeholder overview: A forward-looking masterplanned development positioned within India's emerging greenfield smart city corridor.",
+      "Master plan & key highlights of India's emerging greenfield smart city corridor.",
     overview:
       "Placeholder narrative: SKD Dholera Horizon represents our long-term commitment to disciplined urban planning and infrastructure-ready growth. Designed around wide tree-lined avenues, subterranean utilities, and sustainable community greens, the development is structured for generational value.",
     coverImage: "/images/projects/dholera-sir-scale-map.webp",

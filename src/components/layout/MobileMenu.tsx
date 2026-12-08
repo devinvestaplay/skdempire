@@ -2,11 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
 import { NAV_ITEMS } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { scrollToSection } from "@/lib/scrollToSection";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -21,6 +23,8 @@ export function MobileMenu({
   onOpenEnquiry,
   activeSection,
 }: MobileMenuProps) {
+  const pathname = usePathname();
+  const isHomePage = pathname === "/";
   const prefersReducedMotion = useReducedMotion();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const hasMountedRef = useRef(false);
@@ -146,13 +150,23 @@ export function MobileMenu({
           <ul className="divide-y divide-[#C6A46A]/20">
             {NAV_ITEMS.map((item) => {
               const isActive =
-                item.sectionId && activeSection === item.sectionId;
+                (isHomePage &&
+                  item.sectionId &&
+                  activeSection === item.sectionId) ||
+                (!item.sectionId && pathname === item.href);
               return (
                 <li key={item.label} data-mobile-nav-item>
                   <Link
                     href={item.href}
                     tabIndex={isOpen ? 0 : -1}
-                    onClick={onClose}
+                    onClick={(e) => {
+                      onClose();
+                      if (isHomePage && item.sectionId) {
+                        e.preventDefault();
+                        scrollToSection(item.sectionId, prefersReducedMotion);
+                        window.history.replaceState(null, "", item.href);
+                      }
+                    }}
                     className="group relative flex min-h-[46px] w-full items-center justify-center rounded-[12px] px-10 py-3 transition-colors duration-250 hover:bg-[#C6A46A]/10 active:bg-[#C6A46A]/15 focus-visible:outline-[#C6A46A]"
                   >
                     {/* Perfectly Centered Serif Label Relative to Full Dropdown Width */}

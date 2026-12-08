@@ -3,19 +3,23 @@ import { TeamMember } from "@/types";
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "team-1",
-    name: "Placeholder Name — Founder",
-    designation: "Founder & Managing Director",
-    photo: "/images/team/team-1.svg",
+    name: "Er. Pawan Mishra",
+    designation: "Founder & CEO, SKD Group",
+    experience: "Over 15 years",
+    foundedSince: "Founder of SKD Group since 2011",
+    founderQuote:
+      "True real estate advisory begins with trust, clear titles, and infrastructure-led vision — empowering families and investors across Dholera SIR and YEIDA to build generational value.",
+    photo: "/images/team/team-1.jpg",
     biography:
-      "Placeholder biography: Leading SKD Empire's strategic vision with a focus on architectural integrity, transparent governance, and enduring community value.",
+      "Er. Pawan Mishra is a real estate entrepreneur and investment consultant with over 15 years of experience. He founded SKD Group in 2011 and leads the organization with a focus on property advisory, strategic land opportunities, and infrastructure-led development across Dholera SIR and YEIDA.",
   },
   {
     id: "team-2",
-    name: "Placeholder Name — Director",
-    designation: "Director — Architecture & Design",
-    photo: "/images/team/team-2.svg",
+    name: "Mrs. Aarti Mishra",
+    designation: "Director, SKD Propworld Pvt. Ltd.",
+    photo: "/images/team/team-2.jpg",
     biography:
-      "Placeholder biography: Overseeing masterplanning, material curation, and design collaborations across residential and mixed-use developments.",
+      "Mrs. Aarti Mishra contributes to the leadership of SKD Propworld Pvt. Ltd. through her commitment to trust, transparency, ethical practices, and strong client relationships. Her strategic guidance supports the company's continued growth and its commitment to delivering exceptional real estate solutions.",
   },
   {
     id: "team-3",

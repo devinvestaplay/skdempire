@@ -126,11 +126,27 @@ export function Footer() {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="flex flex-col justify-between gap-4 border-t border-border-dark pt-8 text-xs text-text-muted-on-dark sm:flex-row sm:items-center">
-          <p>
-            &copy; {currentYear} {SITE_CONTACT.companyName}. All rights reserved.
-          </p>
-          <div className="flex items-center gap-6">
+        <div className="flex flex-col justify-between gap-4 border-t border-border-dark pt-8 text-xs text-text-muted-on-dark lg:flex-row lg:items-center">
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+            <p>
+              &copy; {currentYear} {SITE_CONTACT.companyName}. All rights reserved.
+            </p>
+            <span aria-hidden="true" className="hidden sm:inline text-border-dark">
+              &middot;
+            </span>
+            <p>
+              Managed and Powered by{" "}
+              <a
+                href="https://investaplay.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-accent-gold transition-colors hover:text-text-on-dark underline underline-offset-4"
+              >
+                Investaplay Studios
+              </a>
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link
               href="/privacy-policy"
               className="transition-colors hover:text-text-on-dark"

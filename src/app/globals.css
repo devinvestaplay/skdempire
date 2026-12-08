@@ -151,52 +151,51 @@ body {
   );
 }
 
+.dholera-detail-glass {
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  box-shadow: 0 18px 44px -18px rgba(16, 43, 76, 0.34);
+}
+
 .dholera-detail-glass::before {
-  content: none;
-}
-
-@media (max-width: 1023px) {
-  .hero-glass-content.dholera-detail-glass {
-    width: calc(100% - 36px);
-    max-width: 440px;
-    padding: 22px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 16px;
-    background: transparent;
-    box-shadow: 0 18px 44px -18px rgba(16, 43, 76, 0.34);
-  }
-
-  .hero-glass-content.dholera-detail-glass::before {
-    content: "";
-    inset: 0;
-    border: 0;
-    border-radius: inherit;
-    background: linear-gradient(
-      90deg,
-      rgba(255, 252, 246, 0.3) 0%,
-      rgba(255, 252, 246, 0.22) 62%,
-      rgba(255, 252, 246, 0.08) 100%
-    );
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero-glass-content.dholera-detail-glass {
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-  }
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgba(238, 246, 252, 0.38) 0%,
+    rgba(238, 246, 252, 0.16) 54%,
+    rgba(238, 246, 252, 0.01) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    rgba(0, 0, 0, 0.72) 58%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    rgba(0, 0, 0, 0.72) 58%,
+    transparent 100%
+  );
 }
 
 @media (min-width: 768px) {
   .hero-glass-content {
     border-radius: 18px;
   }
+}
+
+.hero-glass-content.dholera-detail-glass {
+  border-radius: 16px;
 }
 
 /* Subtle champagne-gold light sweep across "Shaping Tomorrow." */

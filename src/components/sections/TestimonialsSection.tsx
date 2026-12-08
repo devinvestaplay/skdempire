@@ -16,7 +16,7 @@ export function TestimonialsSection() {
             id="testimonials-heading"
             eyebrow="Client Perspectives"
             title="Voices of Trust"
-            description="Sample client perspectives below are placeholder content. Hover on desktop or tap on mobile to reveal each story."
+            description="Every relationship is built on confidence, transparency, and a shared vision for the future. Discover the experiences and perspectives of those who have placed their trust in SKD Empire."
           />
         </div>
 

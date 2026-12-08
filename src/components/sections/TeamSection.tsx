@@ -15,7 +15,7 @@ export function TeamSection() {
           id="team-heading"
           eyebrow="Leadership"
           title="Our Team"
-          description="Placeholder introduction: Guided by experienced leadership dedicated to architectural discipline, execution clarity, and long-term trust."
+          description=" Guided by experienced leadership dedicated to architectural discipline, execution clarity, and long-term trust."
         />
 
         <div className="mt-8 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">

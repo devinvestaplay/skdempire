@@ -11,6 +11,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { MobileMenu } from "./MobileMenu";
 import { EnquiryModal } from "@/components/enquiry/EnquiryModal";
 import { useEnquiryModal } from "@/components/enquiry/useEnquiryModal";
+import { scrollToSection } from "@/lib/scrollToSection";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -135,11 +136,21 @@ export function Navbar() {
             <ul className="flex items-center gap-4 xl:gap-8">
               {NAV_ITEMS.map((item) => {
                 const isActive =
-                  isHomePage && item.sectionId && activeSection === item.sectionId;
+                  (isHomePage &&
+                    item.sectionId &&
+                    activeSection === item.sectionId) ||
+                  (!item.sectionId && pathname === item.href);
                 return (
                   <li key={item.label}>
                     <Link
                       href={item.href}
+                      onClick={(e) => {
+                        if (isHomePage && item.sectionId) {
+                          e.preventDefault();
+                          scrollToSection(item.sectionId, prefersReducedMotion);
+                          window.history.replaceState(null, "", item.href);
+                        }
+                      }}
                       className={cn(
                         "group relative whitespace-nowrap py-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.13em] transition-colors duration-300 xl:text-xs xl:tracking-[0.15em]",
                         isActive

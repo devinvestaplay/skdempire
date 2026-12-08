@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { CookieConsent } from "@/components/cookies/CookieConsent";
+import { WhatsAppAssistant } from "@/components/enquiry/WhatsAppAssistant";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <WhatsAppAssistant />
         <CookieConsent />
       </body>
     </html>

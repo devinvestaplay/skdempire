@@ -241,22 +241,16 @@ export function DholeraDetailHero() {
           ref={bgRef}
           className="absolute inset-0 z-0 col-start-1 row-start-1 w-full overflow-hidden lg:relative lg:flex lg:items-center lg:justify-center lg:overflow-visible"
         >
-          <picture className="block h-full w-full">
-            <source
-              media="(max-width: 1023px)"
-              srcSet="/images/projects/dholera-smart-enclave-hero.png"
-            />
-            <Image
-              src="/images/projects/dholera-smart-enclave-hero.webp"
-              alt="SKD Dholera Smart Enclave skyline and Dholera regional development map"
-              width={1024}
-              height={341}
-              loading="eager"
-              fetchPriority="high"
-              sizes="100vw"
-              className="block h-full w-full object-cover object-[72%_center] lg:h-auto lg:object-contain lg:object-center"
-            />
-          </picture>
+          <Image
+            src="/images/projects/dholera-smart-enclave-hero.png"
+            alt="SKD Dholera Smart Enclave skyline and Dholera regional development map"
+            width={1672}
+            height={711}
+            loading="eager"
+            fetchPriority="high"
+            sizes="100vw"
+            className="block h-full w-full object-cover object-[72%_center] lg:h-auto lg:object-contain lg:object-center"
+          />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(16,43,76,0.12)_0%,rgba(16,43,76,0.02)_45%,rgba(16,43,76,0.16)_100%)] lg:hidden"
@@ -267,20 +261,8 @@ export function DholeraDetailHero() {
           <Container className="!px-0 pt-[calc(5rem+env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:!px-16 lg:pt-12 lg:pb-12">
             <div
               ref={panelRef}
-              className="hero-glass-content dholera-detail-glass relative isolate mx-auto w-[calc(100%-36px)] max-w-[440px] px-[22px] py-[22px] backdrop-blur-[10px] lg:mx-0 lg:w-auto lg:max-w-lg lg:bg-transparent lg:p-0 lg:backdrop-blur-0"
+              className="hero-glass-content dholera-detail-glass relative isolate mx-auto w-[calc(100%-32px)] max-w-[560px] p-[22px] before:backdrop-blur-[12px] min-[375px]:p-6 lg:mx-0 lg:w-auto lg:max-w-[560px] lg:px-8 lg:py-7"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-x-8 -inset-y-6 z-[-1] hidden backdrop-blur-[8px] lg:block"
-                style={{
-                  background:
-                    "linear-gradient(90deg, rgba(250, 248, 242, 0.62) 0%, rgba(250, 248, 242, 0.38) 42%, rgba(250, 248, 242, 0) 100%)",
-                  maskImage:
-                    "radial-gradient(ellipse at 18% 50%, #000 0%, rgba(0, 0, 0, 0.86) 62%, transparent 100%)",
-                  WebkitMaskImage:
-                    "radial-gradient(ellipse at 18% 50%, #000 0%, rgba(0, 0, 0, 0.86) 62%, transparent 100%)",
-                }}
-              />
               <p
                 ref={eyebrowRef}
                 className="relative z-20 text-[10px] font-bold uppercase tracking-[0.2em] text-[#102B4C] min-[375px]:text-[11px] lg:text-[clamp(0.65rem,0.8vw,0.75rem)] lg:font-medium lg:tracking-[0.2em] lg:text-[#292B29]"

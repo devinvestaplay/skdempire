@@ -73,6 +73,9 @@ export interface TeamMember {
   designation: string;
   photo: string;
   biography: string;
+  experience?: string;
+  foundedSince?: string;
+  founderQuote?: string;
 }
 
 export interface Testimonial {
