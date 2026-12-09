@@ -1,0 +1,128 @@
+{
+  "/_global-error": {
+    "hints": 114752,
+    "slots": {
+      "children": {
+        "hints": 114848,
+        "slots": null
+      }
+    }
+  },
+  "/_not-found": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114752,
+        "slots": {
+          "children": {
+            "hints": 114848,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "/cookie-policy": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114752,
+        "slots": {
+          "children": {
+            "hints": 114848,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "/": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114816,
+        "slots": null
+      }
+    }
+  },
+  "/privacy-policy": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114752,
+        "slots": {
+          "children": {
+            "hints": 114848,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "/projects/[slug]": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114752,
+        "slots": {
+          "children": {
+            "hints": 114784,
+            "slots": {
+              "children": {
+                "hints": 114848,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "/projects/skd-dholera-smart-enclave": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114752,
+        "slots": {
+          "children": {
+            "hints": 114784,
+            "slots": {
+              "children": {
+                "hints": 114848,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "/terms": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114752,
+        "slots": {
+          "children": {
+            "hints": 114848,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "/upcoming-projects": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114752,
+        "slots": {
+          "children": {
+            "hints": 114848,
+            "slots": null
+          }
+        }
+      }
+    }
+  }
+}

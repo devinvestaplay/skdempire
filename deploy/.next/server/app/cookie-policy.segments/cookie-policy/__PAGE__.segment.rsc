@@ -1,0 +1,35 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/27-kub4nqyudq.js"
+4:"/_next/static/chunks/2qwimpfo1mvhy.js"
+5:"/_next/static/chunks/0atnnvua_s820.js"
+6:"/_next/static/chunks/0x3ojn_vf1nsj.js"
+7:I[39756,["$3","$4","$5","$6"],"default"]
+8:I[37457,["$3","$4","$5","$6"],"default"]
+d:I[22016,["$3","$4","$5","$6"],""]
+e:I[97367,["$3","$4","$5","$6"],"OutletBoundary"]
+f:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$3","$4","$5","$6"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$3","$4","$5","$6"],"$15"]
+17:I[27201,["$3","$4","$5","$6"],"IconMark"]
+a:X
+a:C
+b:X
+b:300
+b:C
+12:X
+12:C
+c:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$2","c",{"children":[["$","section",null,{"className":"bg-bg-primary pt-32 pb-24 md:pt-40 md:pb-32","children":["$","div",null,{"className":"mx-auto w-full max-w-[1440px] px-6 md:px-10 lg:px-16 max-w-3xl","children":[["$","p",null,{"className":"text-xs font-medium uppercase tracking-[0.22em] text-accent-gold","children":"Legal"}],["$","h1",null,{"className":"mt-3 font-editorial text-4xl font-normal text-text-primary sm:text-5xl","children":"Cookie Policy"}],["$","div",null,{"className":"mt-8 space-y-8 text-base leading-relaxed text-text-secondary","children":[["$","section",null,{"children":[["$","h2",null,{"className":"font-serif text-2xl text-text-primary","children":"Essential"}],["$","p",null,{"className":"mt-2","children":[["$","strong",null,{"children":"skd_cookie_consent"}]," is a first-party cookie used to remember your consent categories, consent version, timestamp, and expiry. It is set for 180 days and is not used to store enquiry form details."]}]]}],["$","section",null,{"children":[["$","h2",null,{"className":"font-serif text-2xl text-text-primary","children":"Analytics"}],["$","p",null,{"className":"mt-2","children":"Analytics is off by default. Google tags are not active until analytics consent is granted and a corresponding environment measurement ID is configured. Google Consent Mode signals analytics_storage as denied or granted according to your choice."}]]}],["$","section",null,{"children":[["$","h2",null,{"className":"font-serif text-2xl text-text-primary","children":"Marketing"}],["$","p",null,{"className":"mt-2","children":"Marketing is off by default. No marketing or advertising script is currently installed. Google Consent Mode ad-related signals are updated when supported Google tags are configured."}]]}],["$","section",null,{"children":[["$","h2",null,{"className":"font-serif text-2xl text-text-primary","children":"Manage or withdraw"}],["$","p",null,{"className":"mt-2","children":["Open ",["$","strong",null,{"children":"Cookie Preferences"}]," in the footer, change optional categories, and save. Select Withdraw Consent to reset optional choices and remove the consent cookie. You can also clear this website's cookies in your browser."]}]]}]]}],["$","div",null,{"className":"mt-10 flex gap-6","children":[["$","$Ld",null,{"href":"/privacy-policy","className":"text-xs font-medium uppercase tracking-[0.18em] text-text-primary underline underline-offset-4 hover:text-accent-gold","children":"Privacy Policy"}],["$","$Ld",null,{"href":"/","className":"text-xs font-medium uppercase tracking-[0.18em] text-text-primary underline underline-offset-4 hover:text-accent-gold","children":"Return Home"}]]}]]}]}],null,["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":"$12","s":"$b"}}]]
+1:[["children",{"s":"cookie-policy","h":114754,"d":{"r":["$","$2","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@9","v":"$a","s":"$b"},"c":"$Qc"}]]
+19:X
+19:C
+1c:X
+1c:C
+0:{"t":{"t":{"s":"","h":114706,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Cookie Policy | SKD Empire"}],["$","meta","1",{"name":"description","content":"Cookie categories and consent choices used by SKD Empire."}],["$","meta","2",{"name":"keywords","content":"SKD Empire,luxury real estate India,Dholera development,architectural developments,real estate developer"}],["$","link","3",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L17","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@18","v":"$19","s":"$b"}},"u":"$@1a","a":"$@1b","b":"NRcK12Bri764ZViA-rsE5","r":"$1c"}
+10:null
+1a:false
+1b:[]
+9:"$undefined"
+18:"$undefined"
+11:"$undefined"

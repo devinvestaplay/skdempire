@@ -1,0 +1,12 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/cookie-policy/page": "/cookie-policy",
+  "/favicon.ico/route": "/favicon.ico",
+  "/page": "/",
+  "/privacy-policy/page": "/privacy-policy",
+  "/projects/[slug]/page": "/projects/[slug]",
+  "/projects/skd-dholera-smart-enclave/page": "/projects/skd-dholera-smart-enclave",
+  "/terms/page": "/terms",
+  "/upcoming-projects/page": "/upcoming-projects"
+}

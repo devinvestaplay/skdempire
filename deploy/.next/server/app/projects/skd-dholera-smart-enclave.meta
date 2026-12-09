@@ -1,0 +1,42 @@
+{
+  "status": 200,
+  "headers": {
+    "link": "</_next/static/media/01d6212a423b17a1-s.p.1pvupmngxrt5z.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\"",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/projects/layout,_N_T_/projects/skd-dholera-smart-enclave/layout,_N_T_/projects/skd-dholera-smart-enclave/page,_N_T_/projects/skd-dholera-smart-enclave"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/projects/skd-dholera-smart-enclave/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 114688,
+    "slots": {
+      "children": {
+        "hints": 114752,
+        "slots": {
+          "children": {
+            "hints": 114784,
+            "slots": {
+              "children": {
+                "hints": 114848,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/f7f05acad93c3ea1a3252fd3e2ab1452505c288fc6fdcaf59ff0b84b3ad3522f/$/projects/skd-dholera-smart-enclave",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/projects/skd-dholera-smart-enclave/page"
+    },
+    "isFallback": false
+  }
+}
