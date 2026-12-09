@@ -50,25 +50,33 @@ export function FlagshipResidencesTrack({
           );
         };
 
-        gsap.to(trackEl, {
-          x: () => -getTravel(),
-          ease: "none",
+        const tl = gsap.timeline({
           scrollTrigger: {
             trigger: pinEl,
             start: () => `top ${getCenteredTop()}px`,
-            end: () => `+=${Math.max(getTravel(), window.innerHeight * 1.4)}`,
+            end: () =>
+              `+=${Math.max(Math.round(getTravel() * 2.1), Math.round(window.innerHeight * 3.1))}`,
             pin: true,
-            scrub: 0.6,
+            scrub: 1.2,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
-              const p = self.progress;
-              const next =
-                p < 0.34 ? 0 : p < 0.68 ? 1 : Math.min(2, residences.length - 1);
+              const travelProgress = Math.min(1, self.progress / 0.75);
+              const total = residences.length;
+              const next = Math.min(
+                total - 1,
+                Math.floor(travelProgress * total)
+              );
               setActiveIndex((prev) => (prev === next ? prev : next));
             },
           },
         });
+
+        tl.to(trackEl, {
+          x: () => -getTravel(),
+          ease: "none",
+          duration: 0.75,
+        }).to({}, { duration: 0.25 });
 
         return () => {
           gsap.set(trackEl, { clearProps: "x,transform" });

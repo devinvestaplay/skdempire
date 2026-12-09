@@ -82,7 +82,7 @@ export function HeroSection() {
       ref={heroRef}
       id="hero"
       aria-label="SKD Empire Hero"
-      className="relative h-[380vh] w-full bg-bg-dark text-text-on-dark"
+      className="relative h-[540vh] w-full bg-bg-dark text-text-on-dark"
     >
       {/* Sticky Full-Viewport Stage (no GSAP DOM pin-spacer reparenting) */}
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">

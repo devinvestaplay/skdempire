@@ -13,14 +13,14 @@ export const TEAM_MEMBERS: TeamMember[] = [
     biography:
       "Er. Pawan Mishra is a real estate entrepreneur and investment consultant with over 15 years of experience. He founded SKD Group in 2011 and leads the organization with a focus on property advisory, strategic land opportunities, and infrastructure-led development across Dholera SIR and YEIDA.",
   },
-  {
-    id: "team-2",
-    name: "Mrs. Aarti Mishra",
-    designation: "Director, SKD Propworld Pvt. Ltd.",
-    photo: "/images/team/team-2.jpg",
-    biography:
-      "Mrs. Aarti Mishra contributes to the leadership of SKD Propworld Pvt. Ltd. through her commitment to trust, transparency, ethical practices, and strong client relationships. Her strategic guidance supports the company's continued growth and its commitment to delivering exceptional real estate solutions.",
-  },
+  // {
+  //   id: "team-2",
+  //   name: "Sanjay Mishra",
+  //   designation: "Director — Strategy & Business Growth",
+  //   photo: "/images/team/team-2.jpg",
+  //   biography:
+  //     "Sanjay leads business strategy, investor relations, and new market expansion for SKD Empire. He has guided the group’s diversification into Dholera SIR and plays a key role in structuring long-term growth initiatives.",
+  // },
   {
     id: "team-3",
     name: "Placeholder Name — Operations",

@@ -161,7 +161,7 @@ export function useHeroScrollAnimation({
           trigger: heroEl,
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.35,
+          scrub: 0.9,
           invalidateOnRefresh: true,
           onRefresh: () => {
             offsets = measureOffscreenOffsets(validCards);

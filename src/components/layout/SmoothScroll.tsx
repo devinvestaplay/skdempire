@@ -21,7 +21,9 @@ export function SmoothScroll() {
     }
 
     const lenis = new Lenis({
-      duration: 0.95,
+      duration: 1.45,
+      wheelMultiplier: 0.72,
+      touchMultiplier: 0.85,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });

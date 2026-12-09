@@ -109,9 +109,10 @@ export function DholeraTimelineSection() {
           scrollTrigger: {
             trigger: pinEl,
             start: "top 108px",
-            end: () => `+=${Math.max(getTravel() * 0.9, window.innerHeight * 2.2)}`,
+            end: () =>
+              `+=${Math.max(Math.round(getTravel() * 1.5), Math.round(window.innerHeight * 3.4))}`,
             pin: true,
-            scrub: 0.8,
+            scrub: 1.2,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
@@ -162,16 +163,20 @@ export function DholeraTimelineSection() {
           {
             x: () => -getTravel(),
             ease: "none",
+            duration: 0.75,
           },
           0
-        ).to(
-          maskPath,
-          {
-            strokeDashoffset: 0,
-            ease: "none",
-          },
-          0
-        );
+        )
+          .to(
+            maskPath,
+            {
+              strokeDashoffset: 0,
+              ease: "none",
+              duration: 0.75,
+            },
+            0
+          )
+          .to({}, { duration: 0.25 });
 
         return () => {
           gsap.set(trackEl, { clearProps: "x,transform" });

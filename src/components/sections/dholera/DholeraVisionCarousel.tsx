@@ -72,9 +72,9 @@ export function DholeraVisionCarousel({ project }: DholeraVisionCarouselProps) {
           scrollTrigger: {
             trigger: pinEl,
             start: () => `top ${getCenteredTop()}px`,
-            end: () => `+=${Math.round(window.innerHeight * 2.0)}`,
+            end: () => `+=${Math.round(window.innerHeight * 3.4)}`,
             pin: true,
-            scrub: 0.25,
+            scrub: 0.8,
             snap: {
               snapTo: [0, 0.5, 1],
               duration: { min: 0.25, max: 0.45 },
