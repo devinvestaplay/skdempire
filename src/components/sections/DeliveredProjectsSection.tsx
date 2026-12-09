@@ -1,9 +1,11 @@
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { DeliveredProjectsGrid } from "@/components/sections/DeliveredProjectsGrid";
-import { DELIVERED_PORTFOLIO_PROJECTS } from "@/data/projects";
+import { getMergedDeliveredPortfolioProjects } from "@/lib/cms/projects";
 
-export function DeliveredProjectsSection() {
+export async function DeliveredProjectsSection() {
+  const projects = await getMergedDeliveredPortfolioProjects();
+
   return (
     <section
       id="projects"
@@ -19,7 +21,7 @@ export function DeliveredProjectsSection() {
           description="Explore SKD Empire's portfolio of six completed developments across the YEIDA region, featuring residential plots, apartment developments, and plotted communities along the Yamuna Expressway."
         />
 
-        <DeliveredProjectsGrid projects={DELIVERED_PORTFOLIO_PROJECTS} />
+        <DeliveredProjectsGrid projects={projects} />
       </Container>
     </section>
   );

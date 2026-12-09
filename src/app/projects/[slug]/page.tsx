@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { ProjectCard } from "@/components/cards/ProjectCard";
+import { DevelopmentBrochures } from "@/components/projects/DevelopmentBrochures";
 import { ProjectSectorDetails } from "@/components/projects/ProjectSectorDetails";
+import { ALL_PROJECT_ROUTES } from "@/data/projects";
 import {
-  ALL_PROJECT_ROUTES,
-  getProjectBySlug,
-  getRelatedProjects,
-} from "@/data/projects";
+  getMergedProjectBySlug,
+  getMergedRelatedProjects,
+} from "@/lib/cms/projects";
 
 export function generateStaticParams() {
   return ALL_PROJECT_ROUTES.map((project) => ({
@@ -25,7 +27,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const { project } = await getMergedProjectBySlug(slug);
 
   if (!project) {
     return {
@@ -39,19 +41,45 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProjectDetailPage({
+function ProjectDetailFallback() {
+  return (
+    <article className="bg-bg-primary pt-24 pb-16 md:pt-36 md:pb-32">
+      <Container>
+        <div className="h-6 w-36 bg-bg-warm" />
+        <div className="mt-8 border-b border-border-subtle pb-10">
+          <div className="h-10 w-2/3 bg-bg-warm" />
+        </div>
+        <div className="mt-10 aspect-[16/9] w-full bg-bg-warm" />
+      </Container>
+    </article>
+  );
+}
+
+export default function ProjectDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<ProjectDetailFallback />}>
+      <ProjectDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProjectDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const { project, cmsDocuments } = await getMergedProjectBySlug(slug);
 
   if (!project) {
     notFound();
   }
 
-  const relatedProjects = getRelatedProjects(project.slug, 2);
+  const relatedProjects = await getMergedRelatedProjects(project.slug, 2);
 
   return (
     <article className="bg-bg-primary pt-24 pb-16 md:pt-36 md:pb-32">
@@ -173,6 +201,11 @@ export default async function ProjectDetailPage({
                 Placeholder note: Detailed architectural dossiers and
                 availability inquiries are shared upon direct consultation.
               </p>
+
+              <DevelopmentBrochures
+                documents={cmsDocuments}
+                projectName={project.name}
+              />
 
               <div className="mt-8">
                 <Button

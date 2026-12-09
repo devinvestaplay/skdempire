@@ -10,8 +10,17 @@ import {
 import { EnquirySubmitResult, submitEnquiry } from "@/lib/submitEnquiry";
 import { cn } from "@/lib/utils";
 
+interface EnquiryDownloadAction {
+  title: string;
+  downloadLabel: string;
+  documentUrl: string;
+}
+
 interface EnquiryFormProps {
   onClose: () => void;
+  defaultProject?: string;
+  onSuccess?: () => void;
+  downloadAction?: EnquiryDownloadAction | null;
 }
 
 interface FormValues {
@@ -69,12 +78,22 @@ function validate(values: FormValues): FormErrors {
   return errors;
 }
 
-export function EnquiryForm({ onClose }: EnquiryFormProps) {
+export function EnquiryForm({
+  onClose,
+  defaultProject,
+  onSuccess,
+  downloadAction,
+}: EnquiryFormProps) {
+  const projectOptions =
+    defaultProject && !PROJECT_OPTIONS.includes(defaultProject)
+      ? [defaultProject, ...PROJECT_OPTIONS]
+      : PROJECT_OPTIONS;
+
   const [values, setValues] = useState<FormValues>({
     fullName: "",
     email: "",
     mobile: "",
-    project: "SKD Dholera Smart Enclave",
+    project: defaultProject || "SKD Dholera Smart Enclave",
     message: "",
     consent: false,
   });
@@ -100,9 +119,14 @@ export function EnquiryForm({ onClose }: EnquiryFormProps) {
     const result = await submitEnquiry(values);
     setIsSubmitting(false);
     setSubmitResult(result);
+
+    if (result.status === "success") {
+      onSuccess?.();
+    }
   };
 
   if (submitResult?.status === "success") {
+    const isRelativeDownload = downloadAction?.documentUrl.startsWith("/");
     return (
       <div className="py-6 text-center">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#C6A46A]/50 bg-[#FFFFFF] text-[#102A4C]">
@@ -114,13 +138,27 @@ export function EnquiryForm({ onClose }: EnquiryFormProps) {
         <p className="mt-2.5 text-sm leading-relaxed text-[#292D32]">
           {submitResult.message}
         </p>
-        <button
-          type="button"
-          onClick={onClose}
-          className="mt-7 inline-flex items-center justify-center rounded-full bg-[#142F52] px-8 py-3 text-xs font-medium uppercase tracking-[0.18em] text-[#FFFFFF] transition-colors hover:bg-[#1B3B66] cursor-pointer"
-        >
-          Close
-        </button>
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          {downloadAction && (
+            <a
+              href={downloadAction.documentUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              {...(isRelativeDownload ? { download: "" } : {})}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#B79A6B] px-7 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#102A4C] transition-colors hover:bg-[#C6A46A]"
+            >
+              <span>Download Brochure</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center justify-center rounded-full bg-[#142F52] px-8 py-3 text-xs font-medium uppercase tracking-[0.18em] text-[#FFFFFF] transition-colors hover:bg-[#1B3B66] cursor-pointer"
+          >
+            Close
+          </button>
+        </div>
       </div>
     );
   }
@@ -250,7 +288,7 @@ export function EnquiryForm({ onClose }: EnquiryFormProps) {
             errors.project ? "border-[#B33A3A]" : "border-[#DFCFB2]"
           )}
         >
-          {PROJECT_OPTIONS.map((option) => (
+          {projectOptions.map((option) => (
             <option key={option} value={option}>
               {option}
             </option>

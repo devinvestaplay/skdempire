@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import { Manrope, Cormorant_Garamond } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { SmoothScroll } from "@/components/layout/SmoothScroll";
-import { CookieConsent } from "@/components/cookies/CookieConsent";
-import { WhatsAppAssistant } from "@/components/enquiry/WhatsAppAssistant";
+import { PublicShell } from "@/components/layout/PublicShell";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -45,12 +42,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${manrope.variable} ${cormorant.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-bg-primary text-text-primary font-sans antialiased">
-        <SmoothScroll />
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <WhatsAppAssistant />
-        <CookieConsent />
+        <Suspense fallback={null}>
+          <PublicShell>{children}</PublicShell>
+        </Suspense>
       </body>
     </html>
   );

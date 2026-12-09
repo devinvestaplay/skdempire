@@ -5,11 +5,15 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { ProjectCard } from "@/components/cards/ProjectCard";
+import { DevelopmentBrochures } from "@/components/projects/DevelopmentBrochures";
 import { DholeraDetailHero } from "@/components/projects/DholeraDetailHero";
 import { GrowthDriversSection } from "@/components/projects/GrowthDriversSection";
 import { DholeraTimelineSection } from "@/components/projects/DholeraTimelineSection";
 import { InteractiveActivationArea } from "@/components/projects/activation-area/InteractiveActivationArea";
-import { DHOLERA_PROJECT, getRelatedProjects } from "@/data/projects";
+import {
+  getMergedDholeraProject,
+  getMergedRelatedProjects,
+} from "@/lib/cms/projects";
 
 export const metadata: Metadata = {
   title: {
@@ -19,9 +23,9 @@ export const metadata: Metadata = {
     "Explore SKD Dholera Smart Enclave and discover Dholera SIR planning, infrastructure, connectivity, and regional development highlights.",
 };
 
-export default function DholeraSmartEnclavePage() {
-  const project = DHOLERA_PROJECT;
-  const relatedProjects = getRelatedProjects(project.slug, 2);
+export default async function DholeraSmartEnclavePage() {
+  const { project, cmsDocuments } = await getMergedDholeraProject();
+  const relatedProjects = await getMergedRelatedProjects(project.slug, 2);
 
   return (
     <article className="bg-bg-primary">
@@ -100,6 +104,11 @@ export default function DholeraSmartEnclavePage() {
                   Placeholder note: Detailed architectural dossiers and
                   availability inquiries are shared upon direct consultation.
                 </p>
+
+                <DevelopmentBrochures
+                  documents={cmsDocuments}
+                  projectName={project.name}
+                />
 
                 <div className="mt-8">
                   <Button

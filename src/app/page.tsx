@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { DholeraProjectSection } from "@/components/sections/DholeraProjectSection";
 import { FlagshipProjectSection } from "@/components/sections/FlagshipProjectSection";
@@ -10,8 +11,12 @@ export default function HomePage() {
     <>
       <HeroSection />
       <DholeraProjectSection />
-      <FlagshipProjectSection />
-      <DeliveredProjectsSection />
+      <Suspense fallback={null}>
+        <FlagshipProjectSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <DeliveredProjectsSection />
+      </Suspense>
       <TeamSection />
       <TestimonialsSection />
     </>

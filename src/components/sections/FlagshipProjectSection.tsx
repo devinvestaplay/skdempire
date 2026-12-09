@@ -1,8 +1,10 @@
 import { Container } from "@/components/ui/Container";
-import { FLAGSHIP_RESIDENCES } from "@/data/projects";
 import { FlagshipResidencesTrack } from "@/components/sections/FlagshipResidencesTrack";
+import { getMergedFlagshipResidences } from "@/lib/cms/projects";
 
-export function FlagshipProjectSection() {
+export async function FlagshipProjectSection() {
+  const residences = await getMergedFlagshipResidences();
+
   return (
     <section
       id="flagship"
@@ -24,11 +26,11 @@ export function FlagshipProjectSection() {
           </div>
 
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#777168]">
-            {FLAGSHIP_RESIDENCES.length} Featured Projects
+            {residences.length} Featured Projects
           </p>
         </div>
 
-        <FlagshipResidencesTrack residences={FLAGSHIP_RESIDENCES} />
+        <FlagshipResidencesTrack residences={residences} />
       </Container>
     </section>
   );

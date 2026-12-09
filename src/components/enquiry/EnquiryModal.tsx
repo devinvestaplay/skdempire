@@ -10,9 +10,22 @@ import { EnquiryForm } from "./EnquiryForm";
 interface EnquiryModalProps {
   isOpen: boolean;
   onClose: () => void;
+  defaultProject?: string;
+  onSuccess?: () => void;
+  downloadAction?: {
+    title: string;
+    downloadLabel: string;
+    documentUrl: string;
+  } | null;
 }
 
-export function EnquiryModal({ isOpen, onClose }: EnquiryModalProps) {
+export function EnquiryModal({
+  isOpen,
+  onClose,
+  defaultProject,
+  onSuccess,
+  downloadAction,
+}: EnquiryModalProps) {
   const prefersReducedMotion = useReducedMotion();
   const backdropRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -184,7 +197,12 @@ export function EnquiryModal({ isOpen, onClose }: EnquiryModalProps) {
           </p>
         </div>
 
-        <EnquiryForm onClose={handleAnimatedClose} />
+        <EnquiryForm
+          onClose={handleAnimatedClose}
+          defaultProject={defaultProject}
+          onSuccess={onSuccess}
+          downloadAction={downloadAction}
+        />
       </div>
     </div>,
     document.body

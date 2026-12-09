@@ -3,17 +3,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { FLAGSHIP_RESIDENCES } from "@/data/projects";
-
-const [anandvan, ...moreProjects] = FLAGSHIP_RESIDENCES;
+import { getMergedFlagshipResidences } from "@/lib/cms/projects";
 
 export const metadata: Metadata = {
   title: "Upcoming Projects",
   description:
-    "Explore SKD Empire and SKD Propworld projects, including SKD Anandvan, YEIDA plots and the Noida Commercial Tower design proposal.",
+    "Explore SKD Empire projects, including SKD Anandvan, YEIDA plots and the Noida Commercial Tower design proposal.",
 };
 
-export default function UpcomingProjectsPage() {
+export default async function UpcomingProjectsPage() {
+  const residences = await getMergedFlagshipResidences();
+  const [anandvan, ...moreProjects] = residences;
+
+  if (!anandvan) {
+    return null;
+  }
   return (
     <div className="bg-[#FAF8F3] pb-20 pt-32 md:pb-28 md:pt-40">
       <Container>
