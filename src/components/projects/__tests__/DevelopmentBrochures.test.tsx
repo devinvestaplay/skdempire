@@ -80,4 +80,53 @@ describe('DevelopmentBrochures', () => {
       expect(downloadLinks[0]).toHaveAttribute('rel', 'noopener noreferrer');
     });
   });
+
+  it('does not unlock brochure downloads when enquiry submission fails', async () => {
+    vi.spyOn(submitEnquiryModule, 'submitEnquiry').mockResolvedValue({
+      status: 'error',
+      message: 'Submission failed. Please try again.',
+    });
+
+    render(
+      <DevelopmentBrochures
+        projectName="YEIDA Sector 18"
+        projectSlug="yeida-sector-18"
+        documents={[
+          {
+            title: 'Masterplan Brochure',
+            downloadLabel: 'Download PDF (4.2 MB)',
+            documentUrl: '/api/cms-media/skd-empire/masterplan.pdf',
+          },
+        ]}
+      />,
+    );
+
+    fireEvent.click(
+      screen.getByRole('button', { name: /masterplan brochure/i }),
+    );
+    expect(
+      await screen.findByRole('heading', { name: /enquire with skd empire/i }),
+    ).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/full name/i), {
+      target: { value: 'Aarav Sharma' },
+    });
+    fireEvent.change(screen.getByLabelText(/email/i), {
+      target: { value: 'aarav@example.com' },
+    });
+    fireEvent.change(screen.getByLabelText(/mobile/i), {
+      target: { value: '9876543210' },
+    });
+    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button', { name: /submit enquiry/i }));
+
+    expect(
+      await screen.findByText('Submission failed. Please try again.'),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryAllByRole('link', {
+        name: /download brochure|masterplan brochure/i,
+      }),
+    ).toHaveLength(0);
+  });
 });

@@ -11,6 +11,7 @@ interface EnquiryModalProps {
   isOpen: boolean;
   onClose: () => void;
   defaultProject?: string;
+  projectSlug?: string;
   onSuccess?: () => void;
   downloadAction?: {
     title: string;
@@ -23,6 +24,7 @@ export function EnquiryModal({
   isOpen,
   onClose,
   defaultProject,
+  projectSlug,
   onSuccess,
   downloadAction,
 }: EnquiryModalProps) {
@@ -200,6 +202,7 @@ export function EnquiryModal({
         <EnquiryForm
           onClose={handleAnimatedClose}
           defaultProject={defaultProject}
+          projectSlug={projectSlug}
           onSuccess={onSuccess}
           downloadAction={downloadAction}
         />

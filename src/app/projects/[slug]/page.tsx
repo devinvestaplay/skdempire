@@ -205,6 +205,7 @@ async function ProjectDetailContent({
               <DevelopmentBrochures
                 documents={cmsDocuments}
                 projectName={project.name}
+                projectSlug={project.slug}
               />
 
               <div className="mt-8">

@@ -19,7 +19,25 @@ declare global {
 
 type GoogleConsent = "granted" | "denied";
 
+export interface CmsCookiesConfig {
+  gaMeasurementId?: string;
+  googleAdsId?: string;
+  googleAdsConversionLabel?: string;
+  analyticsEnabled?: boolean;
+  marketingEnabled?: boolean;
+  cookieConsentText?: string;
+  cookiePolicyUrl?: string;
+}
+
 const OPEN_CONSENT_EVENT = "skd:open-cookie-preferences";
+
+function isValidGaId(id: string | undefined): id is string {
+  return Boolean(id && /^G-[A-Z0-9]{4,20}$/.test(id.trim()));
+}
+
+function isValidAdsId(id: string | undefined): id is string {
+  return Boolean(id && /^AW-[A-Z0-9]{4,20}$/.test(id.trim()));
+}
 
 function updateGoogleConsent(
   analytics: boolean,
@@ -54,30 +72,63 @@ function loadScript(id: string, src: string): HTMLScriptElement | null {
   return script;
 }
 
-function applyGoogleConsent(consent: ConsentRecord) {
+function applyGoogleConsent(
+  consent: ConsentRecord,
+  cookiesConfig?: CmsCookiesConfig
+) {
   updateGoogleConsent(consent.analytics, consent.marketing);
 
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const gaIdRaw =
+    cookiesConfig?.gaMeasurementId?.trim() ||
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+  const adsIdRaw = cookiesConfig?.googleAdsId?.trim();
 
-  if (consent.analytics && gaId) {
+  const analyticsAllowedByCms =
+    cookiesConfig?.analyticsEnabled !== undefined
+      ? cookiesConfig.analyticsEnabled
+      : true;
+  const marketingAllowedByCms =
+    cookiesConfig?.marketingEnabled !== undefined
+      ? cookiesConfig.marketingEnabled
+      : false;
+
+  const gaId =
+    analyticsAllowedByCms && consent.analytics && (isValidGaId(gaIdRaw) || (!cookiesConfig && gaIdRaw))
+      ? gaIdRaw
+      : undefined;
+  const adsId =
+    marketingAllowedByCms && consent.marketing && isValidAdsId(adsIdRaw)
+      ? adsIdRaw
+      : undefined;
+
+  const primaryTagId = gaId || adsId;
+
+  if (primaryTagId) {
     loadScript(
       "skd-google-analytics",
-      `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`
+      `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(primaryTagId)}`
     );
     window.gtag?.("js", new Date());
-    window.gtag?.("config", gaId, { anonymize_ip: true });
+    if (gaId) {
+      window.gtag?.("config", gaId, { anonymize_ip: true });
+    }
+    if (adsId) {
+      window.gtag?.("config", adsId);
+    }
   }
 
-  if (consent.analytics && gtmId) {
+  if (analyticsAllowedByCms && consent.analytics && gtmId) {
     loadScript(
       "skd-google-tag-manager",
       `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`
     );
   }
 
-  if (!consent.analytics) {
+  if (!gaId && !adsId) {
     document.getElementById("skd-google-analytics")?.remove();
+  }
+  if (!analyticsAllowedByCms || !consent.analytics) {
     document.getElementById("skd-google-tag-manager")?.remove();
 
     ["_ga", "_gid", "_gat"].forEach((prefix) => {
@@ -98,7 +149,11 @@ export function openCookiePreferences() {
   window.dispatchEvent(new Event(OPEN_CONSENT_EVENT));
 }
 
-export function CookieConsent() {
+export function CookieConsent({
+  cookiesConfig,
+}: {
+  cookiesConfig?: CmsCookiesConfig;
+} = {}) {
   const [bannerVisible, setBannerVisible] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const [marketing, setMarketing] = useState(false);
@@ -106,10 +161,13 @@ export function CookieConsent() {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const initializeGoogleConsent = useCallback(() => {
-    if (
-      process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ||
-      process.env.NEXT_PUBLIC_GTM_ID
-    ) {
+    const hasTag = Boolean(
+      cookiesConfig?.gaMeasurementId ||
+        cookiesConfig?.googleAdsId ||
+        process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ||
+        process.env.NEXT_PUBLIC_GTM_ID
+    );
+    if (hasTag) {
       window.dataLayer = window.dataLayer || [];
       window.gtag =
         window.gtag ||
@@ -124,7 +182,7 @@ export function CookieConsent() {
         wait_for_update: 500,
       });
     }
-  }, []);
+  }, [cookiesConfig?.gaMeasurementId, cookiesConfig?.googleAdsId]);
 
   useEffect(() => {
     initializeGoogleConsent();
@@ -135,7 +193,7 @@ export function CookieConsent() {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setAnalytics(record.analytics);
       setMarketing(record.marketing);
-      applyGoogleConsent(record);
+      applyGoogleConsent(record, cookiesConfig);
     } else {
       setAnalytics(false);
       setMarketing(false);
@@ -150,7 +208,7 @@ export function CookieConsent() {
 
     window.addEventListener(OPEN_CONSENT_EVENT, openDialog);
     return () => window.removeEventListener(OPEN_CONSENT_EVENT, openDialog);
-  }, [initializeGoogleConsent]);
+  }, [initializeGoogleConsent, cookiesConfig]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -174,7 +232,7 @@ export function CookieConsent() {
     setMarketing(nextMarketing);
     setBannerVisible(false);
     setDialogOpen(false);
-    applyGoogleConsent(record);
+    applyGoogleConsent(record, cookiesConfig);
   };
 
   const acceptAll = () => savePreferences(true, true);
@@ -189,9 +247,15 @@ export function CookieConsent() {
     setDialogOpen(false);
     setBannerVisible(true);
     applyGoogleConsent(
-      createConsentRecord({ analytics: false, marketing: false })
+      createConsentRecord({ analytics: false, marketing: false }),
+      cookiesConfig
     );
   };
+
+  const policyHref = cookiesConfig?.cookiePolicyUrl?.trim() || "/privacy-policy";
+  const bannerCopy =
+    cookiesConfig?.cookieConsentText?.trim() ||
+    "Essential storage keeps this website working. Optional analytics and marketing stay off until you choose otherwise.";
 
   return (
     <>
@@ -205,9 +269,8 @@ export function CookieConsent() {
             <p className="cookie-consent-eyebrow">Privacy choices</p>
             <p className="cookie-consent-title">Your browsing preferences</p>
             <p className="cookie-consent-text">
-              Essential storage keeps this website working. Optional analytics
-              and marketing stay off until you choose otherwise.{" "}
-              <Link href="/privacy-policy">Privacy Policy</Link>
+              {bannerCopy}{" "}
+              <Link href={policyHref}>Privacy Policy</Link>
             </p>
           </div>
           <div className="cookie-consent-actions">

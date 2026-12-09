@@ -34,6 +34,18 @@ export interface DashboardOverview {
     publishedPages: number;
     mediaAssets: number;
   };
+  enquiryMetrics?: {
+    newEnquiriesToday: number;
+    pendingFollowUps: number;
+    recentLeads: Array<{
+      id: string;
+      fullName: string;
+      projectNameSnapshot: string | null;
+      source: string;
+      status: string;
+      createdAt: string;
+    }>;
+  };
 }
 
 export interface RecentActivityItem {
@@ -213,4 +225,138 @@ export interface ProjectsListResponse {
     total: number;
     totalPages: number;
   };
+}
+
+export interface CompanySettings {
+  companyName: string;
+  businessEmail: string;
+  salesPhone: string;
+  secondaryPhone: string;
+  registeredAddress: string;
+  officeAddress: string;
+  officeHours: string;
+  googleMapsUrl: string;
+}
+
+export interface ContactSettings {
+  defaultSalesEmail: string;
+  enquiryNotificationRecipients: string[];
+  whatsappNumber: string;
+  defaultEnquirySubject: string;
+  notificationsEnabled: boolean;
+  defaultLeadAssignee: string;
+  autoResponseEnabled: boolean;
+}
+
+export interface SocialSettings {
+  facebookUrl: string;
+  instagramUrl: string;
+  linkedinUrl: string;
+  youtubeUrl: string;
+  twitterUrl: string;
+}
+
+export interface CookiesSettings {
+  gaMeasurementId: string;
+  googleAdsId: string;
+  googleAdsConversionLabel: string;
+  analyticsEnabled: boolean;
+  marketingEnabled: boolean;
+  cookieConsentText: string;
+  cookiePolicyUrl: string;
+}
+
+export interface PreferencesSettings {
+  defaultContactEmail: string;
+  maintenanceNotice: string;
+  announcementText: string;
+  defaultBusinessTagline: string;
+}
+
+export interface SiteSettingsBundle {
+  company: CompanySettings;
+  contact: ContactSettings;
+  social: SocialSettings;
+  cookies: CookiesSettings;
+  preferences: PreferencesSettings;
+}
+
+export interface AdminUserSummary {
+  id: string;
+  email: string;
+  fullName: string;
+  role: AdminRole;
+  siteRole: SiteAccessRole | null;
+  isActive: boolean;
+  lastLoginAt: string | null;
+  createdAt: string;
+  activeSessions: number;
+}
+
+export type EnquiryStatus =
+  | 'NEW'
+  | 'CONTACTED'
+  | 'FOLLOW_UP'
+  | 'QUALIFIED'
+  | 'SITE_VISIT_SCHEDULED'
+  | 'CONVERTED'
+  | 'CLOSED'
+  | 'SPAM';
+
+export type EnquirySource =
+  | 'GENERAL_ENQUIRY'
+  | 'PROJECT_ENQUIRY'
+  | 'BROCHURE_DOWNLOAD'
+  | 'CONTACT_FORM'
+  | 'WEB_MODAL'
+  | 'WHATSAPP_ASSISTANT'
+  | 'CONTACT_PAGE'
+  | 'ADMIN_MANUAL'
+  | 'OTHER';
+
+export interface EnquirySummary {
+  totalEnquiries: number;
+  newEnquiries: number;
+  contactedLeads: number;
+  followUpsDue: number;
+  convertedLeads: number;
+  brochureRequests: number;
+}
+
+export interface EnquiryListItem {
+  id: string;
+  fullName: string;
+  email: string;
+  mobile: string;
+  projectNameSnapshot: string | null;
+  projectSlugSnapshot: string | null;
+  brochureTitleSnapshot: string | null;
+  source: EnquirySource;
+  status: EnquiryStatus;
+  followUpAt: string | null;
+  anonymizedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  assignedTo: { id: string; fullName: string; email: string } | null;
+  _count: { notes: number };
+}
+
+export interface EnquiryDetail extends EnquiryListItem {
+  message: string | null;
+  project: { id: string; slug: string; name: string } | null;
+  notes: Array<{
+    id: string;
+    note: string;
+    isInternal: boolean;
+    createdAt: string;
+    author: { id: string; fullName: string; email: string } | null;
+  }>;
+  statusHistory: Array<{
+    id: string;
+    fromStatus: EnquiryStatus | null;
+    toStatus: EnquiryStatus;
+    reason: string | null;
+    createdAt: string;
+    changedBy: { id: string; fullName: string; email: string } | null;
+  }>;
 }

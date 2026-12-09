@@ -1,10 +1,5 @@
-import { ModulePlaceholder } from '@/components/admin/ModulePlaceholder';
+import { SettingsManager } from '@/components/admin/SettingsManager';
 
 export default function AdminSettingsPage() {
-  return (
-    <ModulePlaceholder
-      title="Settings"
-      description="Site navigation, contact details, and configuration settings will be implemented in the next phase."
-    />
-  );
+  return <SettingsManager />;
 }

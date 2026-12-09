@@ -108,6 +108,7 @@ export default async function DholeraSmartEnclavePage() {
                 <DevelopmentBrochures
                   documents={cmsDocuments}
                   projectName={project.name}
+                  projectSlug={project.slug}
                 />
 
                 <div className="mt-8">

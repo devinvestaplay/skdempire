@@ -8,9 +8,11 @@ import type { PublicCmsDocument } from '@/lib/cms/projects';
 export function DevelopmentBrochures({
   documents,
   projectName,
+  projectSlug,
 }: {
   documents: PublicCmsDocument[];
   projectName?: string;
+  projectSlug?: string;
 }) {
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [selectedDocument, setSelectedDocument] =
@@ -98,6 +100,7 @@ export function DevelopmentBrochures({
         isOpen={selectedDocument !== null}
         onClose={() => setSelectedDocument(null)}
         defaultProject={projectName}
+        projectSlug={projectSlug}
         downloadAction={selectedDocument}
         onSuccess={() => setIsUnlocked(true)}
       />

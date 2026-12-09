@@ -4,9 +4,35 @@ import { Container } from "@/components/ui/Container";
 import { FOOTER_QUICK_LINKS, SITE_CONTACT } from "@/data/navigation";
 import { PROJECTS } from "@/data/projects";
 import { CookiePreferencesButton } from "@/components/cookies/CookiePreferencesButton";
+import { getPublicSiteSettings } from "@/lib/cms/settings";
 
-export function Footer() {
+export async function Footer() {
   const currentYear = 2026;
+  const settings = await getPublicSiteSettings();
+
+  const companyName = settings.company.companyName || SITE_CONTACT.companyName;
+  const tagline =
+    settings.preferences.defaultBusinessTagline || SITE_CONTACT.tagline;
+  const address =
+    settings.company.officeAddress ||
+    settings.company.registeredAddress ||
+    SITE_CONTACT.address;
+  const email =
+    settings.company.businessEmail ||
+    settings.contact.defaultSalesEmail ||
+    settings.preferences.defaultContactEmail ||
+    SITE_CONTACT.email;
+  const phone = settings.company.salesPhone || SITE_CONTACT.phone;
+
+  const cmsSocials = [
+    { label: "Facebook", href: settings.social.facebookUrl },
+    { label: "Instagram", href: settings.social.instagramUrl },
+    { label: "LinkedIn", href: settings.social.linkedinUrl },
+    { label: "YouTube", href: settings.social.youtubeUrl },
+    { label: "X", href: settings.social.twitterUrl },
+  ].filter((item) => Boolean(item.href));
+
+  const socials = cmsSocials.length > 0 ? cmsSocials : SITE_CONTACT.socials;
 
   return (
     <footer
@@ -24,7 +50,7 @@ export function Footer() {
               Let&apos;s Build Your Future.
             </h2>
             <a
-              href={`mailto:${SITE_CONTACT.email}`}
+              href={`mailto:${email}`}
               className="inline-flex items-center gap-3 self-start border border-text-on-dark/30 px-6 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-text-on-dark transition-colors duration-300 hover:border-accent-gold hover:bg-accent-gold hover:text-bg-dark lg:self-auto"
             >
               <span>Schedule a Private Consultation</span>
@@ -41,10 +67,10 @@ export function Footer() {
               href="/"
               className="font-editorial text-2xl font-medium uppercase tracking-[0.18em] text-text-on-dark"
             >
-              {SITE_CONTACT.companyName}
+              {companyName}
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-text-muted-on-dark">
-              {SITE_CONTACT.tagline}
+              {tagline}
             </p>
           </div>
 
@@ -92,30 +118,32 @@ export function Footer() {
               Contact
             </h3>
             <div className="space-y-3 text-sm text-text-muted-on-dark">
-              <p>{SITE_CONTACT.address}</p>
+              <p>{address}</p>
               <p>
                 <a
-                  href={`mailto:${SITE_CONTACT.email}`}
+                  href={`mailto:${email}`}
                   className="transition-colors hover:text-text-on-dark"
                 >
-                  {SITE_CONTACT.email}
+                  {email}
                 </a>
               </p>
               <p>
                 <a
-                  href={`tel:${SITE_CONTACT.phone.replace(/\s+/g, "")}`}
+                  href={`tel:${phone.replace(/\s+/g, "")}`}
                   className="transition-colors hover:text-text-on-dark"
                 >
-                  {SITE_CONTACT.phone}
+                  {phone}
                 </a>
               </p>
             </div>
 
             <div className="mt-6 flex items-center gap-5 text-xs uppercase tracking-[0.16em] text-text-muted-on-dark">
-              {SITE_CONTACT.socials.map((social) => (
+              {socials.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
+                  target={social.href.startsWith("http") ? "_blank" : undefined}
+                  rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   className="transition-colors hover:text-accent-gold"
                 >
                   {social.label}
@@ -129,7 +157,7 @@ export function Footer() {
         <div className="flex flex-col justify-between gap-4 border-t border-border-dark pt-8 text-xs text-text-muted-on-dark lg:flex-row lg:items-center">
           <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
             <p>
-              &copy; {currentYear} {SITE_CONTACT.companyName}. All rights reserved.
+              &copy; {currentYear} {companyName}. All rights reserved.
             </p>
             <span aria-hidden="true" className="hidden sm:inline text-border-dark">
               &middot;

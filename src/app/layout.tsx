@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Manrope, Cormorant_Garamond } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
-import { PublicShell } from "@/components/layout/PublicShell";
+import { PublicShellServer } from "@/components/layout/PublicShellServer";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -43,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-bg-primary text-text-primary font-sans antialiased">
         <Suspense fallback={null}>
-          <PublicShell>{children}</PublicShell>
+          <PublicShellServer>{children}</PublicShellServer>
         </Suspense>
       </body>
     </html>

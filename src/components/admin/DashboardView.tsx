@@ -147,6 +147,22 @@ export function DashboardView() {
           icon: ImageIcon,
           accent: 'text-[#0D1F38]',
         },
+        ...(overview.enquiryMetrics
+          ? [
+              {
+                label: 'New Enquiries Today',
+                value: overview.enquiryMetrics.newEnquiriesToday,
+                icon: Inbox,
+                accent: 'text-[#1F6B4E]',
+              },
+              {
+                label: 'Pending Follow-ups',
+                value: overview.enquiryMetrics.pendingFollowUps,
+                icon: Inbox,
+                accent: 'text-[#8A6E42]',
+              },
+            ]
+          : []),
       ]
     : [];
 

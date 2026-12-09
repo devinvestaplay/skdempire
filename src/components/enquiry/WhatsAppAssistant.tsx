@@ -46,7 +46,11 @@ const WIDGET_POSITION_CLASSES =
     ? "bottom-[calc(84px_+_env(safe-area-inset-bottom))] md:bottom-[calc(84px_+_env(safe-area-inset-bottom))]"
     : "bottom-[calc(16px_+_env(safe-area-inset-bottom))] md:bottom-[calc(24px_+_env(safe-area-inset-bottom))]";
 
-export function WhatsAppAssistant() {
+export function WhatsAppAssistant({
+  whatsappNumber: cmsWhatsappNumber,
+}: {
+  whatsappNumber?: string;
+} = {}) {
   const [isOpen, setIsOpen] = useState(false);
   const [expandedCategory, setExpandedCategory] =
     useState<EnquiryOptionId | null>(null);
@@ -59,10 +63,9 @@ export function WhatsAppAssistant() {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(
-    /\D/g,
-    ""
-  );
+  const rawNumber =
+    cmsWhatsappNumber?.trim() || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
+  const whatsappNumber = rawNumber.replace(/\D/g, "");
   const isWhatsAppConfigured = /^\d{7,15}$/.test(whatsappNumber);
 
   const hasSelection = Boolean(selectedCategory && selectedSubOption);

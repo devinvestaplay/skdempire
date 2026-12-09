@@ -19,6 +19,7 @@ interface EnquiryDownloadAction {
 interface EnquiryFormProps {
   onClose: () => void;
   defaultProject?: string;
+  projectSlug?: string;
   onSuccess?: () => void;
   downloadAction?: EnquiryDownloadAction | null;
 }
@@ -81,6 +82,7 @@ function validate(values: FormValues): FormErrors {
 export function EnquiryForm({
   onClose,
   defaultProject,
+  projectSlug,
   onSuccess,
   downloadAction,
 }: EnquiryFormProps) {
@@ -97,6 +99,12 @@ export function EnquiryForm({
     message: "",
     consent: false,
   });
+  const [honeypot, setHoneypot] = useState("");
+  const [idempotencyKey] = useState(() =>
+    typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID()
+      : `enq-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+  );
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -116,7 +124,22 @@ export function EnquiryForm({
     setIsSubmitting(true);
     setSubmitResult(null);
 
-    const result = await submitEnquiry(values);
+    const source = downloadAction
+      ? "BROCHURE_DOWNLOAD"
+      : defaultProject || projectSlug
+        ? "PROJECT_ENQUIRY"
+        : values.project === "General Enquiry"
+          ? "GENERAL_ENQUIRY"
+          : "PROJECT_ENQUIRY";
+
+    const result = await submitEnquiry({
+      ...values,
+      projectSlug,
+      source,
+      brochureTitle: downloadAction?.title,
+      idempotencyKey,
+      website: honeypot,
+    });
     setIsSubmitting(false);
     setSubmitResult(result);
 
@@ -165,6 +188,19 @@ export function EnquiryForm({
 
   return (
     <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+      {/* Honeypot anti-spam field */}
+      <div aria-hidden="true" className="hidden">
+        <label htmlFor="enquiry-website">Website</label>
+        <input
+          id="enquiry-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
       {/* Full Name */}
       <div>
         <label
