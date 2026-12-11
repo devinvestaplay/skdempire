@@ -4,10 +4,11 @@ import {
   applyBackendCookies,
   clearSessionCookies,
   getCmsBackendUrl,
+  isHttpsRequest,
   REFRESH_COOKIE_NAME,
 } from '@/lib/admin/bff';
 
-export async function POST(): Promise<NextResponse> {
+export async function POST(request: Request): Promise<NextResponse> {
   const cookieStore = await cookies();
   const refreshToken = cookieStore.get(REFRESH_COOKIE_NAME)?.value;
 
@@ -32,7 +33,9 @@ export async function POST(): Promise<NextResponse> {
     const response = NextResponse.json(data, { status: backendRes.status });
 
     if (backendRes.ok) {
-      applyBackendCookies(response, backendRes.headers);
+      applyBackendCookies(response, backendRes.headers, {
+        secure: isHttpsRequest(request),
+      });
     } else {
       clearSessionCookies(response);
     }

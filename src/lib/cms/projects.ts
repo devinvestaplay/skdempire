@@ -4,7 +4,6 @@ import {
   DELIVERED_PORTFOLIO_PROJECTS,
   DHOLERA_PROJECT,
   FLAGSHIP_RESIDENCES,
-  PROJECTS,
 } from '@/data/projects';
 import type {
   Project,
@@ -304,8 +303,9 @@ export async function getMergedProjectBySlug(slug: string): Promise<{
   cmsVideos: PublicCmsVideo[];
   cmsDocuments: PublicCmsDocument[];
 }> {
-  const fallback = ALL_PROJECT_ROUTES.find((p) => p.slug === slug);
-  const cmsRes = await fetchPublicCmsProjectBySlug(slug);
+  const canonicalSlug = slug === 'skd-anandvan' ? 'anandvan' : slug;
+  const fallback = ALL_PROJECT_ROUTES.find((p) => p.slug === canonicalSlug);
+  const cmsRes = await fetchPublicCmsProjectBySlug(canonicalSlug);
 
   if (cmsRes?.status === 'ARCHIVED') {
     return { project: null, cmsVideos: [], cmsDocuments: [] };
@@ -329,29 +329,94 @@ export async function getMergedProjectBySlug(slug: string): Promise<{
   };
 }
 
+const DUMMY_PROJECT_SLUGS = new Set([
+  'the-aurelia-residences',
+  'skd-veranda-heights',
+  'empire-courtyard-villas',
+  'project-one',
+  'project-two',
+  'project-three',
+]);
+
 export async function getMergedRelatedProjects(
   currentSlug: string,
   limit = 2,
 ): Promise<Project[]> {
+  const canonicalCurrentSlug =
+    currentSlug === 'skd-anandvan' ? 'anandvan' : currentSlug;
   const { projects: cmsProjects, archivedSlugs } = await fetchPublicCmsProjects();
   const archivedSet = new Set(archivedSlugs);
   const cmsBySlug = new Map(cmsProjects.map((p) => [p.slug, p]));
-
-  const isDeliveredPortfolio = DELIVERED_PORTFOLIO_PROJECTS.some(
-    (p) => p.slug === currentSlug,
+  const fallbackBySlug = new Map(
+    [DHOLERA_PROJECT, ...FLAGSHIP_RESIDENCES, ...DELIVERED_PORTFOLIO_PROJECTS].map(
+      (p) => [p.slug, p],
+    ),
   );
-  const pool = isDeliveredPortfolio ? DELIVERED_PORTFOLIO_PROJECTS : PROJECTS;
 
-  return pool
-    .filter(
-      (p) =>
-        p.slug !== currentSlug &&
-        !p.isHeroAlias &&
-        !archivedSet.has(p.slug),
-    )
-    .map((p) => {
-      const cms = cmsBySlug.get(p.slug);
-      return cms ? mergeCmsIntoProject(cms, p) : p;
-    })
-    .slice(0, limit);
+  const isEligibleSlug = (slug: string, isHeroAlias?: boolean) =>
+    slug !== canonicalCurrentSlug &&
+    !isHeroAlias &&
+    !DUMMY_PROJECT_SLUGS.has(slug) &&
+    !archivedSet.has(slug);
+
+  const candidates: Project[] = [];
+  const seenSlugs = new Set<string>();
+
+  const pushUnique = (project: Project) => {
+    if (seenSlugs.has(project.slug)) return;
+    seenSlugs.add(project.slug);
+    candidates.push(project);
+  };
+
+  // 1. Prioritize Anandvan and published upcoming CMS projects
+  const prioritizedCms = [...cmsProjects].sort((a, b) => {
+    const rank = (p: PublicCmsProject) => {
+      if (p.slug === 'anandvan') return 0;
+      if (p.lifecycleStatus === 'UPCOMING') return 1;
+      if (p.isFlagship || p.isFeatured) return 2;
+      if (p.lifecycleStatus === 'LAUNCHED') return 3;
+      return 4;
+    };
+    const rDiff = rank(a) - rank(b);
+    if (rDiff !== 0) return rDiff;
+    return a.sortOrder - b.sortOrder;
+  });
+
+  // On Anandvan's page, ensure Dholera is included alongside upcoming CMS projects
+  if (
+    canonicalCurrentSlug === 'anandvan' &&
+    isEligibleSlug(DHOLERA_PROJECT.slug, DHOLERA_PROJECT.isHeroAlias)
+  ) {
+    const dholeraCms = cmsBySlug.get(DHOLERA_PROJECT.slug);
+    pushUnique(
+      dholeraCms
+        ? mergeCmsIntoProject(dholeraCms, DHOLERA_PROJECT)
+        : DHOLERA_PROJECT,
+    );
+  }
+
+  for (const cms of prioritizedCms) {
+    if (!isEligibleSlug(cms.slug)) continue;
+    pushUnique(mergeCmsIntoProject(cms, fallbackBySlug.get(cms.slug)));
+  }
+
+  // 2. Include approved non-dummy fallback projects (excluding dummy PROJECTS)
+  const isDeliveredPortfolio = DELIVERED_PORTFOLIO_PROJECTS.some(
+    (p) => p.slug === canonicalCurrentSlug,
+  );
+  const approvedFallbacks = isDeliveredPortfolio
+    ? [
+        ...DELIVERED_PORTFOLIO_PROJECTS,
+        ...FLAGSHIP_RESIDENCES,
+        DHOLERA_PROJECT,
+      ]
+    : [...FLAGSHIP_RESIDENCES, DHOLERA_PROJECT, ...DELIVERED_PORTFOLIO_PROJECTS];
+
+  for (const fallback of approvedFallbacks) {
+    if (!isEligibleSlug(fallback.slug, fallback.isHeroAlias)) continue;
+    const cms = cmsBySlug.get(fallback.slug);
+    pushUnique(cms ? mergeCmsIntoProject(cms, fallback) : fallback);
+  }
+
+  return candidates.slice(0, limit);
 }

@@ -360,3 +360,229 @@ export interface EnquiryDetail extends EnquiryListItem {
     changedBy: { id: string; fullName: string; email: string } | null;
   }>;
 }
+
+export interface SeoMetaRecord {
+  id: string | null;
+  siteName: string | null;
+  title: string;
+  description: string | null;
+  keywords: string[];
+  ogTitle: string | null;
+  ogDescription: string | null;
+  ogImageMediaId: string | null;
+  ogImageUrl: string | null;
+  ogImageExternalUrl: string | null;
+  twitterTitle: string | null;
+  twitterDescription: string | null;
+  twitterCard: 'summary' | 'summary_large_image';
+  canonicalUrl: string | null;
+  noIndex: boolean;
+  noFollow: boolean;
+  updatedAt: string | null;
+}
+
+export interface SeoPageEntry {
+  pageKey: string;
+  pageName: string;
+  routePath: string;
+  defaultTitle: string;
+  defaultDescription: string;
+  seo: SeoMetaRecord | null;
+}
+
+export interface SeoProjectEntry {
+  projectId: string;
+  slug: string;
+  name: string;
+  location: string | null;
+  publishStatus: PublishStatus;
+  lifecycleStatus: ProjectLifecycleStatus;
+  isIndexEligible: boolean;
+  defaultTitle: string;
+  defaultDescription: string;
+  defaultOgImageUrl: string | null;
+  updatedAt: string;
+  seo: SeoMetaRecord | null;
+}
+
+export interface SeoMediaOption {
+  id: string;
+  fileName: string;
+  url: string;
+  altText: string | null;
+}
+
+export interface SeoValidationWarning {
+  targetType: 'SITE' | 'PAGE' | 'PROJECT';
+  targetKey: string;
+  targetLabel: string;
+  severity: 'warning' | 'info';
+  code: string;
+  message: string;
+}
+
+export interface SeoOverviewResponse {
+  global: SeoMetaRecord;
+  pages: SeoPageEntry[];
+  projects: SeoProjectEntry[];
+  mediaOptions: SeoMediaOption[];
+  warnings: SeoValidationWarning[];
+}
+
+export type TestimonialType = 'TEXT' | 'IMAGE' | 'VIDEO';
+
+export interface AdminTestimonialItem {
+  id: string;
+  customerName: string;
+  designation: string | null;
+  customerLocation: string | null;
+  projectId: string | null;
+  projectName: string | null;
+  project: { id: string; name: string; slug: string; publishStatus: string } | null;
+  quote: string;
+  testimonialType: TestimonialType;
+  photoMediaId: string | null;
+  photoUrl: string | null;
+  videoSourceType: string | null;
+  videoUrl: string | null;
+  youtubeVideoId: string | null;
+  embedUrl: string | null;
+  videoThumbnailMediaId: string | null;
+  videoThumbnailUrl: string | null;
+  isFeatured: boolean;
+  consentGiven: boolean;
+  consentSource: string | null;
+  publishStatus: PublishStatus;
+  sortOrder: number;
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface TestimonialsSummary {
+  total: number;
+  published: number;
+  draft: number;
+  video: number;
+}
+
+export interface TestimonialsListResponse {
+  summary: TestimonialsSummary;
+  items: AdminTestimonialItem[];
+  pagination: {
+    total: number;
+    page: number;
+    pageSize: number;
+    totalPages: number;
+  };
+  projects: Array<{ id: string; name: string; slug: string; publishStatus: string }>;
+  mediaOptions: SeoMediaOption[];
+}
+
+export interface MediaUsageReference {
+  type:
+    | 'PROJECT_COVER'
+    | 'PROJECT_GALLERY'
+    | 'PROJECT_VIDEO'
+    | 'PROJECT_DOCUMENT'
+    | 'SEO_OG_IMAGE'
+    | 'TESTIMONIAL_PHOTO'
+    | 'TESTIMONIAL_VIDEO_THUMBNAIL'
+    | 'PAGE_SECTION';
+  id: string;
+  label: string;
+}
+
+export interface AdminMediaAssetItem {
+  id: string;
+  fileName: string;
+  mimeType: string;
+  mediaType: 'IMAGE' | 'SVG' | 'VIDEO' | 'DOCUMENT';
+  sizeBytes: number;
+  storageKey: string;
+  publicUrl: string | null;
+  previewUrl: string;
+  altText: string | null;
+  isShared: boolean;
+  createdAt: string;
+  usageCount: number;
+  references: MediaUsageReference[];
+  canDelete: boolean;
+}
+
+export interface MediaListResponse {
+  summary: {
+    total: number;
+    images: number;
+    videos: number;
+    documents: number;
+    inUse: number;
+  };
+  items: AdminMediaAssetItem[];
+  pagination: {
+    total: number;
+    page: number;
+    pageSize: number;
+    totalPages: number;
+  };
+}
+
+export interface AdminPageSummary {
+  id: string | null;
+  pageKey: string;
+  routePath: string;
+  title: string;
+  pageType: string;
+  publishStatus: PublishStatus;
+  hasDraftChanges: boolean;
+  sectionCount: number;
+  publishedAt: string | null;
+  updatedAt: string | null;
+}
+
+export interface AdminPageSectionData {
+  sectionKey: string;
+  sectionType: string;
+  title: string | null;
+  subtitle: string | null;
+  body: string | null;
+  ctaLabel: string | null;
+  ctaHref: string | null;
+  mediaId: string | null;
+  mediaUrl: string | null;
+  content: Record<string, unknown> | null;
+  sortOrder: number;
+  isVisible: boolean;
+}
+
+export interface AdminPageSectionEntry {
+  sectionKey: string;
+  label: string;
+  sectionType: string;
+  editableFields: string[];
+  lockedNotes: string[];
+  data: AdminPageSectionData;
+}
+
+export interface AdminPageDetail {
+  id: string;
+  pageKey: string;
+  routePath: string;
+  title: string;
+  pageType: string;
+  publishStatus: PublishStatus;
+  hasDraftChanges: boolean;
+  publishedAt: string | null;
+  updatedAt: string;
+  sections: AdminPageSectionEntry[];
+}
+
+export interface AdminPageRevisionItem {
+  id: string;
+  version: number;
+  publishStatus: PublishStatus;
+  isPublishedSnapshot: boolean;
+  changeSummary: string | null;
+  createdBy: { id: string; fullName: string; email: string } | null;
+  createdAt: string;
+}

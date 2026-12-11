@@ -1,10 +1,5 @@
-import { ModulePlaceholder } from '@/components/admin/ModulePlaceholder';
+import { TestimonialsManager } from '@/components/admin/TestimonialsManager';
 
 export default function AdminTestimonialsPage() {
-  return (
-    <ModulePlaceholder
-      title="Testimonials"
-      description="Client testimonial management and publishing controls will be implemented in the next phase."
-    />
-  );
+  return <TestimonialsManager />;
 }

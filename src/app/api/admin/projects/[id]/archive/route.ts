@@ -17,9 +17,11 @@ export async function POST(
     const cloned = response.clone();
     const data = (await cloned.json().catch(() => ({}))) as { slug?: string };
     revalidateTag('skd-empire-projects', 'max');
+    revalidateTag('skd-empire-seo', 'max');
     revalidatePath('/');
     revalidatePath('/upcoming-projects');
     revalidatePath('/projects/skd-dholera-smart-enclave');
+    revalidatePath('/sitemap.xml');
     if (data.slug) {
       revalidatePath(`/projects/${data.slug}`);
     }

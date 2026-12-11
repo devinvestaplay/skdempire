@@ -4,6 +4,7 @@ import {
   getMergedDeliveredPortfolioProjects,
   getMergedFlagshipResidences,
   getMergedProjectBySlug,
+  getMergedRelatedProjects,
 } from '@/lib/cms/projects';
 
 vi.mock('next/cache', () => ({
@@ -218,5 +219,86 @@ describe('Design-Locked CMS Project Integration', () => {
     expect(detail.cmsDocuments[0].documentUrl).toBe(
       '/api/cms-media/skd-empire/brochure.pdf',
     );
+  });
+
+  it('excludes dummy projects from Related Developments and prioritizes Anandvan and upcoming CMS projects', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          site: 'skd-empire',
+          archivedSlugs: [],
+          projects: [
+            {
+              slug: 'anandvan',
+              name: 'Anandvan',
+              location: 'Anandpur, Dholera, Gujarat',
+              category: 'PLOTTED_DEVELOPMENT',
+              lifecycleStatus: 'LAUNCHED',
+              statusLabel: 'Open for Enquiry',
+              shortSummary: null,
+              description: 'Anandvan township',
+              overview: 'Anandvan overview',
+              completionYear: '21.16 acres',
+              isFeatured: true,
+              isFlagship: true,
+              sortOrder: 1,
+              publishedAt: '2026-12-10T10:00:00.000Z',
+              coverImage: null,
+              coverImageAlt: null,
+              gallery: [],
+              highlights: [],
+              sectorDetails: null,
+              videos: [],
+              documents: [],
+            },
+            {
+              slug: 'upcoming-yeida-phase-2',
+              name: 'Upcoming YEIDA Phase 2',
+              location: 'Yamuna Expressway',
+              category: 'PLOTTED_DEVELOPMENT',
+              lifecycleStatus: 'UPCOMING',
+              statusLabel: 'Upcoming Project',
+              shortSummary: null,
+              description: 'Upcoming phase 2',
+              overview: 'Upcoming overview',
+              completionYear: null,
+              isFeatured: true,
+              isFlagship: false,
+              sortOrder: 2,
+              publishedAt: '2026-12-10T10:00:00.000Z',
+              coverImage: null,
+              coverImageAlt: null,
+              gallery: [],
+              highlights: [],
+              sectorDetails: null,
+              videos: [],
+              documents: [],
+            },
+          ],
+        }),
+      }),
+    );
+
+    const dholeraRelated = await getMergedRelatedProjects('skd-dholera-smart-enclave', 2);
+    expect(dholeraRelated.map((p) => p.slug)).toEqual([
+      'anandvan',
+      'upcoming-yeida-phase-2',
+    ]);
+    expect(
+      dholeraRelated.some(
+        (p) =>
+          p.slug === 'the-aurelia-residences' ||
+          p.slug === 'skd-veranda-heights',
+      ),
+    ).toBe(false);
+
+    const anandvanRelated = await getMergedRelatedProjects('anandvan', 2);
+    expect(anandvanRelated.some((p) => p.slug === 'anandvan')).toBe(false);
+    expect(anandvanRelated.map((p) => p.slug)).toEqual([
+      'skd-dholera-smart-enclave',
+      'upcoming-yeida-phase-2',
+    ]);
   });
 });

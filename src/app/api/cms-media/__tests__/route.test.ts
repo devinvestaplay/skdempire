@@ -16,7 +16,7 @@ describe('/api/cms-media/[...path]', () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
 
-    const res = await GET(new Request('http://localhost:3000/api/cms-media/skd-india/test.png'), {
+    const res = await GET(new Request('http://localhost:3001/api/cms-media/skd-india/test.png'), {
       params: Promise.resolve({ path: ['skd-india', 'test.png'] }),
     });
     expect(res.status).toBe(400);
@@ -37,7 +37,7 @@ describe('/api/cms-media/[...path]', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     const res = await GET(
-      new Request('http://localhost:3000/api/cms-media/skd-empire/clip.mp4', {
+      new Request('http://localhost:3001/api/cms-media/skd-empire/clip.mp4', {
         headers: { range: 'bytes=0-2' },
       }),
       { params: Promise.resolve({ path: ['skd-empire', 'clip.mp4'] }) },

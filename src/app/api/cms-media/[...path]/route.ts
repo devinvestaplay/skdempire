@@ -90,6 +90,13 @@ export async function GET(
   }
   headers.set('cache-control', 'public, max-age=300, stale-while-revalidate=60');
   headers.set('x-content-type-options', 'nosniff');
+  if (headers.get('content-type')?.toLowerCase().includes('image/svg')) {
+    headers.set('content-disposition', 'attachment');
+    headers.set(
+      'content-security-policy',
+      "default-src 'none'; script-src 'none'; sandbox;",
+    );
+  }
 
   return new NextResponse(upstream.body, {
     status: upstream.status,

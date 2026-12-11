@@ -1,58 +1,60 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { getLegalPageContent } from "@/lib/cms/pages";
+import { buildPageMetadata } from "@/lib/cms/seo";
 
-export const metadata: Metadata = {
-  title: "Cookie Policy",
-  description: "Cookie categories and consent choices used by SKD Empire.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata("cookie-policy", {
+    routePath: "/cookie-policy",
+    title: "Cookie Policy",
+    description: "Cookie categories and consent choices used by SKD Empire.",
+  });
+}
 
-export default function CookiePolicyPage() {
+export default async function CookiePolicyPage() {
+  const content = await getLegalPageContent("cookie-policy", {
+    eyebrowText: "Legal",
+    heading: "Cookie Policy",
+    introParagraph: "Cookie categories and consent choices used by SKD Empire.",
+    blocks: [
+      {
+        heading: "Essential",
+        body: "skd_cookie_consent is a first-party cookie used to remember your consent categories, consent version, timestamp, and expiry. It is set for 180 days and is not used to store enquiry form details.",
+      },
+      {
+        heading: "Analytics",
+        body: "Analytics is off by default. Google tags are not active until analytics consent is granted and a corresponding environment measurement ID is configured. Google Consent Mode signals analytics_storage as denied or granted according to your choice.",
+      },
+      {
+        heading: "Marketing",
+        body: "Marketing is off by default. No marketing or advertising script is currently installed. Google Consent Mode ad-related signals are updated when supported Google tags are configured.",
+      },
+      {
+        heading: "Manage or withdraw",
+        body: "Open Cookie Preferences in the footer, change optional categories, and save. Select Withdraw Consent to reset optional choices and remove the consent cookie. You can also clear this website's cookies in your browser.",
+      },
+    ],
+  });
+
   return (
     <section className="bg-bg-primary pt-32 pb-24 md:pt-40 md:pb-32">
       <Container className="max-w-3xl">
         <p className="text-xs font-medium uppercase tracking-[0.22em] text-accent-gold">
-          Legal
+          {content.eyebrowText}
         </p>
         <h1 className="mt-3 font-editorial text-4xl font-normal text-text-primary sm:text-5xl">
-          Cookie Policy
+          {content.heading}
         </h1>
         <div className="mt-8 space-y-8 text-base leading-relaxed text-text-secondary">
-          <section>
-            <h2 className="font-serif text-2xl text-text-primary">Essential</h2>
-            <p className="mt-2">
-              <strong>skd_cookie_consent</strong> is a first-party cookie used
-              to remember your consent categories, consent version, timestamp,
-              and expiry. It is set for 180 days and is not used to store
-              enquiry form details.
-            </p>
-          </section>
-          <section>
-            <h2 className="font-serif text-2xl text-text-primary">Analytics</h2>
-            <p className="mt-2">
-              Analytics is off by default. Google tags are not active until
-              analytics consent is granted and a corresponding environment
-              measurement ID is configured. Google Consent Mode signals
-              analytics_storage as denied or granted according to your choice.
-            </p>
-          </section>
-          <section>
-            <h2 className="font-serif text-2xl text-text-primary">Marketing</h2>
-            <p className="mt-2">
-              Marketing is off by default. No marketing or advertising script
-              is currently installed. Google Consent Mode ad-related signals
-              are updated when supported Google tags are configured.
-            </p>
-          </section>
-          <section>
-            <h2 className="font-serif text-2xl text-text-primary">Manage or withdraw</h2>
-            <p className="mt-2">
-              Open <strong>Cookie Preferences</strong> in the footer, change
-              optional categories, and save. Select Withdraw Consent to reset
-              optional choices and remove the consent cookie. You can also clear
-              this website&apos;s cookies in your browser.
-            </p>
-          </section>
+          {content.blocks.map((block, idx) => (
+            <section key={`${block.heading}-${idx}`}>
+              <h2 className="font-serif text-2xl text-text-primary">
+                {block.heading}
+              </h2>
+              <p className="mt-2">{block.body}</p>
+            </section>
+          ))}
         </div>
         <div className="mt-10 flex gap-6">
           <Link

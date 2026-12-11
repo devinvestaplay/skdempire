@@ -64,13 +64,15 @@ export function useHeroScrollAnimation({
     const heroEl = heroRef.current;
     const introEl = introRef.current;
     const progressEl = progressRef.current;
-    const cards = cardRefs.current;
+    const cards = cardRefs.current.filter((card): card is HTMLDivElement =>
+      Boolean(card && card.isConnected),
+    );
 
     if (!heroEl || !introEl || !progressEl) return;
-    if (cards.some((card) => !card)) return;
+    if (cards.length === 0) return;
     if (prefersReducedMotion) return;
 
-    const validCards = cards as HTMLDivElement[];
+    const validCards = cards;
 
     const ctx = gsap.context(() => {
       let offsets = measureOffscreenOffsets(validCards);
@@ -205,46 +207,52 @@ export function useHeroScrollAnimation({
       );
 
       // Card 1 (Bottom-Left): rise from below viewport -> hold -> exit downward
-      scrollTl
-        .fromTo(
-          card1,
-          { y: () => offsets[0], scale: 0.94, autoAlpha: 0 },
-          { y: 0, scale: 1, autoAlpha: 1, duration: 0.12, ease: "power2.out" },
-          0.1
-        )
-        .to(
-          card1,
-          { y: () => offsets[0], scale: 0.96, autoAlpha: 0, duration: 0.06, ease: "power2.in" },
-          0.34
-        );
+      if (card1) {
+        scrollTl
+          .fromTo(
+            card1,
+            { y: () => offsets[0], scale: 0.94, autoAlpha: 0 },
+            { y: 0, scale: 1, autoAlpha: 1, duration: 0.12, ease: "power2.out" },
+            0.1
+          )
+          .to(
+            card1,
+            { y: () => offsets[0], scale: 0.96, autoAlpha: 0, duration: 0.06, ease: "power2.in" },
+            0.34
+          );
+      }
 
       // Card 2 (Bottom-Center): rise from below viewport -> hold -> exit downward
-      scrollTl
-        .fromTo(
-          card2,
-          { y: () => offsets[1], scale: 0.94, autoAlpha: 0 },
-          { y: 0, scale: 1, autoAlpha: 1, duration: 0.12, ease: "power2.out" },
-          0.4
-        )
-        .to(
-          card2,
-          { y: () => offsets[1], scale: 0.96, autoAlpha: 0, duration: 0.06, ease: "power2.in" },
-          0.64
-        );
+      if (card2) {
+        scrollTl
+          .fromTo(
+            card2,
+            { y: () => offsets[1], scale: 0.94, autoAlpha: 0 },
+            { y: 0, scale: 1, autoAlpha: 1, duration: 0.12, ease: "power2.out" },
+            0.4
+          )
+          .to(
+            card2,
+            { y: () => offsets[1], scale: 0.96, autoAlpha: 0, duration: 0.06, ease: "power2.in" },
+            0.64
+          );
+      }
 
       // Card 3 (Bottom-Right): rise from below viewport -> hold -> exit downward before release
-      scrollTl
-        .fromTo(
-          card3,
-          { y: () => offsets[2], scale: 0.94, autoAlpha: 0 },
-          { y: 0, scale: 1, autoAlpha: 1, duration: 0.12, ease: "power2.out" },
-          0.7
-        )
-        .to(
-          card3,
-          { y: () => offsets[2], scale: 0.96, autoAlpha: 0, duration: 0.06, ease: "power2.in" },
-          0.94
-        );
+      if (card3) {
+        scrollTl
+          .fromTo(
+            card3,
+            { y: () => offsets[2], scale: 0.94, autoAlpha: 0 },
+            { y: 0, scale: 1, autoAlpha: 1, duration: 0.12, ease: "power2.out" },
+            0.7
+          )
+          .to(
+            card3,
+            { y: () => offsets[2], scale: 0.96, autoAlpha: 0, duration: 0.06, ease: "power2.in" },
+            0.94
+          );
+      }
 
       // Hide progress indicator at end
       scrollTl.to(

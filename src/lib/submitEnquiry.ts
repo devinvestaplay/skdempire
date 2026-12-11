@@ -21,6 +21,12 @@ export interface EnquiryPayload {
 
 export type EnquirySubmitResult =
   | { status: "success"; message: string; id?: string }
+  | {
+      status: "duplicate";
+      code: "PROJECT_ENQUIRY_ALREADY_SUBMITTED";
+      message: string;
+      eligibleAgainAt?: string;
+    }
   | { status: "unconfigured"; message: string }
   | { status: "error"; message: string };
 
@@ -39,11 +45,28 @@ export async function submitEnquiry(
 
     if (!response.ok) {
       const errData = (await response.json().catch(() => ({}))) as {
+        code?: string;
         message?: string | string[];
+        eligibleAgainAt?: string;
       };
       const serverMsg = Array.isArray(errData.message)
         ? errData.message.join(", ")
         : errData.message;
+
+      if (
+        response.status === 409 &&
+        errData.code === "PROJECT_ENQUIRY_ALREADY_SUBMITTED"
+      ) {
+        return {
+          status: "duplicate",
+          code: "PROJECT_ENQUIRY_ALREADY_SUBMITTED",
+          message:
+            serverMsg ||
+            "You have already submitted an enquiry for this project today.",
+          eligibleAgainAt: errData.eligibleAgainAt,
+        };
+      }
+
       return {
         status: "error",
         message:

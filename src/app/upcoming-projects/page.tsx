@@ -4,15 +4,23 @@ import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { getMergedFlagshipResidences } from "@/lib/cms/projects";
+import { getUpcomingProjectsHeaderContent } from "@/lib/cms/pages";
+import { buildPageMetadata } from "@/lib/cms/seo";
 
-export const metadata: Metadata = {
-  title: "Upcoming Projects",
-  description:
-    "Explore SKD Empire projects, including SKD Anandvan, YEIDA plots and the Noida Commercial Tower design proposal.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata("upcoming-projects", {
+    routePath: "/upcoming-projects",
+    title: "Upcoming Projects",
+    description:
+      "Explore SKD Empire projects, including SKD Anandvan, YEIDA plots and the Noida Commercial Tower design proposal.",
+  });
+}
 
 export default async function UpcomingProjectsPage() {
-  const residences = await getMergedFlagshipResidences();
+  const [residences, headerContent] = await Promise.all([
+    getMergedFlagshipResidences(),
+    getUpcomingProjectsHeaderContent(),
+  ]);
   const [anandvan, ...moreProjects] = residences;
 
   if (!anandvan) {
@@ -23,14 +31,13 @@ export default async function UpcomingProjectsPage() {
       <Container>
         <header className="mb-10 border-b border-[#E5DED2] pb-7 md:mb-14 md:pb-10">
           <p className="text-xs font-medium uppercase tracking-[0.24em] text-[#B79A6B]">
-            Featured Projects &amp; Developments
+            {headerContent.eyebrowText}
           </p>
           <h1 className="mt-3 font-editorial text-4xl font-normal tracking-[-0.02em] text-[#102A4C] sm:text-5xl lg:text-6xl">
-            Upcoming Projects
+            {headerContent.heading}
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#777168] sm:text-base">
-            Discover our featured residential, plotted and commercial
-            developments.
+            {headerContent.description}
           </p>
         </header>
 

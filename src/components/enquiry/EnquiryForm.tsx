@@ -2,12 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, Info, Loader2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Info, Loader2, MessageCircle } from "lucide-react";
 import {
   DELIVERED_PORTFOLIO_PROJECTS,
   DHOLERA_PROJECT,
 } from "@/data/projects";
+import { usePublicConfig } from "@/components/layout/PublicConfigContext";
 import { EnquirySubmitResult, submitEnquiry } from "@/lib/submitEnquiry";
+import {
+  buildDuplicateEnquiryWhatsAppMessage,
+  buildWhatsAppUrl,
+  trackPublicEvent,
+} from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 interface EnquiryDownloadAction {
@@ -91,6 +97,10 @@ export function EnquiryForm({
       ? [defaultProject, ...PROJECT_OPTIONS]
       : PROJECT_OPTIONS;
 
+  const { whatsappNumber: cmsWhatsappNumber } = usePublicConfig();
+  const configuredWhatsapp =
+    cmsWhatsappNumber?.trim() || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
+
   const [values, setValues] = useState<FormValues>({
     fullName: "",
     email: "",
@@ -132,9 +142,17 @@ export function EnquiryForm({
           ? "GENERAL_ENQUIRY"
           : "PROJECT_ENQUIRY";
 
+    const resolvedProjectSlug =
+      projectSlug ||
+      (values.project === DHOLERA_PROJECT.name ||
+      values.project === "SKD Dholera Smart Enclave"
+        ? DHOLERA_PROJECT.slug
+        : DELIVERED_PORTFOLIO_PROJECTS.find((p) => p.name === values.project)
+            ?.slug);
+
     const result = await submitEnquiry({
       ...values,
-      projectSlug,
+      projectSlug: resolvedProjectSlug,
       source,
       brochureTitle: downloadAction?.title,
       idempotencyKey,
@@ -145,8 +163,79 @@ export function EnquiryForm({
 
     if (result.status === "success") {
       onSuccess?.();
+    } else if (result.status === "duplicate") {
+      trackPublicEvent("project_enquiry_duplicate_blocked", {
+        project: values.project,
+        source,
+      });
     }
   };
+
+  if (submitResult?.status === "duplicate") {
+    const duplicateWhatsappHref = buildWhatsAppUrl(
+      configuredWhatsapp,
+      buildDuplicateEnquiryWhatsAppMessage(values.project)
+    );
+
+    return (
+      <div className="py-6 text-center" role="status" aria-live="polite">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#C6A46A]/50 bg-[#FFFFFF] text-[#102A4C]">
+          <Info className="h-7 w-7 text-[#B79A6B]" aria-hidden="true" />
+        </div>
+        <h3 className="mt-5 font-editorial text-2xl font-medium text-[#102A4C]">
+          You&apos;ve Already Sent an Enquiry
+        </h3>
+        <p className="mt-2.5 text-sm leading-relaxed text-[#292D32]">
+          We&apos;ve already received your enquiry for{" "}
+          <strong className="font-semibold text-[#102A4C]">
+            {values.project}
+          </strong>{" "}
+          today.
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-[#292D32]">
+          Our team will contact you soon. You can submit another enquiry for
+          this project tomorrow, or explore our other projects.
+        </p>
+        <p className="mt-3 text-xs text-[#55524D]">
+          Need immediate assistance? Connect with our team on WhatsApp.
+        </p>
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/upcoming-projects"
+            onClick={onClose}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#142F52] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#FFFFFF] transition-colors hover:bg-[#1B3B66]"
+          >
+            <span>Explore Other Projects</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          {duplicateWhatsappHref && (
+            <a
+              href={duplicateWhatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackPublicEvent("whatsapp_assistance_clicked", {
+                  project: values.project,
+                  source: "duplicate_enquiry_popup",
+                })
+              }
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#B79A6B] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#102A4C] transition-colors hover:bg-[#C6A46A]"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>Chat on WhatsApp</span>
+            </a>
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center justify-center rounded-full border border-[#D8CFBE] bg-white px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#102A4C] transition-colors hover:border-[#B79A6B] cursor-pointer"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   if (submitResult?.status === "success") {
     const isRelativeDownload = downloadAction?.documentUrl.startsWith("/");

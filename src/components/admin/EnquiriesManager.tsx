@@ -77,7 +77,7 @@ export function EnquiriesManager() {
   const [statusFilter, setStatusFilter] = useState('');
   const [sourceFilter, setSourceFilter] = useState('');
   const [fromDate, setFromDate] = useState('');
-  const [toDate, setToDate] = useState('');
+  const [toDate] = useState('');
   const [sort, setSort] = useState<'newest' | 'oldest'>('newest');
 
   const [loading, setLoading] = useState(true);

@@ -14,6 +14,15 @@ import {
   getMergedProjectBySlug,
   getMergedRelatedProjects,
 } from "@/lib/cms/projects";
+import {
+  JsonLd,
+  buildProjectStructuredData,
+} from "@/components/seo/JsonLd";
+import {
+  buildProjectMetadata,
+  fetchPublicSeo,
+  resolveProductionBaseUrl,
+} from "@/lib/cms/seo";
 
 export function generateStaticParams() {
   return ALL_PROJECT_ROUTES.map((project) => ({
@@ -35,10 +44,12 @@ export async function generateMetadata({
     };
   }
 
-  return {
-    title: project.name,
+  return buildProjectMetadata(slug, {
+    name: project.name,
     description: project.description,
-  };
+    location: project.location,
+    coverImage: project.coverImage,
+  });
 }
 
 function ProjectDetailFallback() {
@@ -80,9 +91,21 @@ async function ProjectDetailContent({
   }
 
   const relatedProjects = await getMergedRelatedProjects(project.slug, 2);
+  const seo = await fetchPublicSeo();
+  const baseUrl = resolveProductionBaseUrl(seo.global.canonicalUrl);
 
   return (
     <article className="bg-bg-primary pt-24 pb-16 md:pt-36 md:pb-32">
+      <JsonLd
+        data={buildProjectStructuredData({
+          baseUrl,
+          name: project.name,
+          slug: project.slug,
+          description: project.description,
+          location: project.location,
+          imageUrl: project.coverImage,
+        })}
+      />
       <Container>
         {/* Back Link */}
         <Link

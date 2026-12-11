@@ -8,6 +8,7 @@ import {
 } from '@/components/cookies/CookieConsent';
 import { WhatsAppAssistant } from '@/components/enquiry/WhatsAppAssistant';
 import { Navbar } from '@/components/layout/Navbar';
+import { PublicConfigProvider } from '@/components/layout/PublicConfigContext';
 import { SmoothScroll } from '@/components/layout/SmoothScroll';
 
 export function PublicShell({
@@ -29,13 +30,13 @@ export function PublicShell({
   }
 
   return (
-    <>
+    <PublicConfigProvider whatsappNumber={whatsappNumber}>
       <SmoothScroll />
       <Navbar />
       <main className="flex-1">{children}</main>
       {footer}
       <WhatsAppAssistant whatsappNumber={whatsappNumber} />
       <CookieConsent cookiesConfig={cookiesConfig} />
-    </>
+    </PublicConfigProvider>
   );
 }

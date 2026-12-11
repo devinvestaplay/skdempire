@@ -12,6 +12,16 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  buildGeneralWhatsAppMessage,
+  buildHomepageWhatsAppMessage,
+  buildProjectWhatsAppMessage,
+  buildWhatsAppUrl,
+  formatProjectNameFromSlug,
+  normalizeWhatsAppNumber,
+  trackPublicEvent,
+} from "@/lib/whatsapp";
 
 const ENQUIRY_OPTIONS = {
   details: {
@@ -63,23 +73,42 @@ export function WhatsAppAssistant({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
+  const pathname = usePathname() || "/";
   const rawNumber =
     cmsWhatsappNumber?.trim() || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
-  const whatsappNumber = rawNumber.replace(/\D/g, "");
-  const isWhatsAppConfigured = /^\d{7,15}$/.test(whatsappNumber);
+  const whatsappNumber = normalizeWhatsAppNumber(rawNumber);
+  const isWhatsAppConfigured = Boolean(whatsappNumber);
+
+  const isHomepage = pathname === "/";
+  const isProjectRoute = pathname.startsWith("/projects/");
+  const projectSlug = isProjectRoute ? pathname.split("/")[2] || "" : "";
+  const contextProjectName = projectSlug
+    ? formatProjectNameFromSlug(projectSlug)
+    : "SKD Dholera Smart Enclave";
+  const canonicalUrl =
+    typeof window !== "undefined"
+      ? window.location.href
+      : `https://skdempire.com${pathname === "/" ? "" : pathname}`;
+
+  const contextMessage = isHomepage
+    ? buildHomepageWhatsAppMessage()
+    : isProjectRoute
+      ? buildProjectWhatsAppMessage(contextProjectName, canonicalUrl)
+      : buildGeneralWhatsAppMessage();
 
   const hasSelection = Boolean(selectedCategory && selectedSubOption);
   const prefilledMessage =
     selectedCategory && selectedSubOption
-      ? `Hello SKD Empire, I would like to enquire about ${ENQUIRY_OPTIONS[selectedCategory].label} — ${selectedSubOption} for SKD Dholera Smart Enclave.`
-      : "";
+      ? `Hello SKD Empire, I would like to enquire about ${ENQUIRY_OPTIONS[selectedCategory].label} — ${selectedSubOption} for ${contextProjectName}.`
+      : contextMessage;
 
   const whatsappHref =
     isWhatsAppConfigured && hasSelection
-      ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-          prefilledMessage
-        )}`
+      ? buildWhatsAppUrl(whatsappNumber, prefilledMessage) ?? undefined
       : undefined;
+  const quickChatHref = isWhatsAppConfigured
+    ? buildWhatsAppUrl(whatsappNumber, contextMessage) ?? undefined
+    : undefined;
 
   const closePanel = useCallback(() => {
     setIsOpen(false);
@@ -328,6 +357,13 @@ export function WhatsAppAssistant({
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackPublicEvent("whatsapp_assistance_clicked", {
+                    page: pathname,
+                    project: isProjectRoute ? contextProjectName : undefined,
+                    source: "whatsapp_assistant_topic",
+                  })
+                }
                 className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-[#122F50] px-4 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#F8F7F3] shadow-[0_12px_28px_-12px_rgba(18,47,80,0.6)] transition-colors hover:bg-[#1A3D62] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B39862]"
               >
                 <MessageCircle
@@ -365,6 +401,28 @@ export function WhatsAppAssistant({
                   >
                     Please select an option above to continue on WhatsApp.
                   </p>
+                )}
+                {quickChatHref && (
+                  <div className="mt-3 text-center">
+                    <a
+                      href={quickChatHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackPublicEvent("whatsapp_assistance_clicked", {
+                          page: pathname,
+                          project: isProjectRoute
+                            ? contextProjectName
+                            : undefined,
+                          source: "whatsapp_assistant_quick_chat",
+                        })
+                      }
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#122F50] underline decoration-[#B39862] underline-offset-2 hover:text-[#8A6E42]"
+                    >
+                      <span>Or start a quick chat directly</span>
+                      <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  </div>
                 )}
               </>
             )}

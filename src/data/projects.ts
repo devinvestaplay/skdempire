@@ -271,8 +271,8 @@ export const FLAGSHIP_PROJECT = PROJECTS.find((p) => p.flagship) ?? PROJECTS[0];
 export const FLAGSHIP_RESIDENCES: Project[] = [
   {
     id: "skd-anandvan",
-    slug: "skd-anandvan",
-    name: "SKD Anandvan",
+    slug: "anandvan",
+    name: "Anandvan",
     location: "Anandpur, Dholera, Gujarat",
     category: "Plotted Development",
     status: "Open for Enquiry",

@@ -4,16 +4,44 @@ import { MouseEvent, RefObject } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { ScrollIndicator } from "@/components/ui/ScrollIndicator";
 
-interface HeroIntroProps {
-  introRef?: RefObject<HTMLDivElement | null>;
+export interface HeroIntroContent {
+  eyebrowText: string;
+  headlineLine1: string;
+  headlineLine2: string;
+  description: string;
+  ctaLabel: string;
+  ctaHref: string;
 }
 
-export function HeroIntro({ introRef }: HeroIntroProps) {
+const DEFAULT_HERO_INTRO: HeroIntroContent = {
+  eyebrowText: "SKD EMPIRE — ARCHITECTURAL DEVELOPMENTS",
+  headlineLine1: "Building Today.",
+  headlineLine2: "Shaping Tomorrow.",
+  description:
+    "Creating remarkable spaces and meaningful developments for generations to come.",
+  ctaLabel: "EXPLORE PROJECTS",
+  ctaHref: "#projects",
+};
+
+interface HeroIntroProps {
+  introRef?: RefObject<HTMLDivElement | null>;
+  content?: HeroIntroContent;
+}
+
+export function HeroIntro({
+  introRef,
+  content = DEFAULT_HERO_INTRO,
+}: HeroIntroProps) {
+  const line1Words = content.headlineLine1.split(/\s+/).filter(Boolean);
+  const line2Words = content.headlineLine2.split(/\s+/).filter(Boolean);
+
   const handleExploreClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    const target = document.getElementById("projects");
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: "smooth" });
+    if (content.ctaHref.startsWith("#")) {
+      const target = document.getElementById(content.ctaHref.slice(1));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth" });
+      }
     }
   };
 
@@ -31,41 +59,37 @@ export function HeroIntro({ introRef }: HeroIntroProps) {
             data-hero-eyebrow
             className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#102B4C] min-[375px]:text-[11px] sm:mb-4 sm:text-xs sm:tracking-[0.22em]"
           >
-            SKD EMPIRE &mdash; ARCHITECTURAL DEVELOPMENTS
+            {content.eyebrowText}
           </p>
 
           <h1 className="font-editorial text-[length:var(--font-hero)] font-bold leading-[1.06] tracking-[-0.015em]">
             <span data-hero-line-1 className="block text-[#102B4C]">
-              <span className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em]">
-                <span data-hero-word className="inline-block">
-                  Building
+              {line1Words.map((word, idx) => (
+                <span key={`${word}-${idx}`}>
+                  {idx > 0 ? " " : ""}
+                  <span className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em]">
+                    <span data-hero-word className="inline-block">
+                      {word}
+                    </span>
+                  </span>
                 </span>
-              </span>{" "}
-              <span className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em]">
-                <span data-hero-word className="inline-block">
-                  Today.
-                </span>
-              </span>
+              ))}
             </span>
             <span data-hero-line-2 className="mt-1 block text-[#A47420]">
-              <span className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em]">
-                <span
-                  data-hero-word
-                  data-hero-gold-word
-                  className="inline-block"
-                >
-                  Shaping
+              {line2Words.map((word, idx) => (
+                <span key={`${word}-${idx}`}>
+                  {idx > 0 ? " " : ""}
+                  <span className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em]">
+                    <span
+                      data-hero-word
+                      data-hero-gold-word
+                      className="inline-block"
+                    >
+                      {word}
+                    </span>
+                  </span>
                 </span>
-              </span>{" "}
-              <span className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em]">
-                <span
-                  data-hero-word
-                  data-hero-gold-word
-                  className="inline-block"
-                >
-                  Tomorrow.
-                </span>
-              </span>
+              ))}
             </span>
           </h1>
 
@@ -73,17 +97,16 @@ export function HeroIntro({ introRef }: HeroIntroProps) {
             data-hero-desc
             className="mt-5 max-w-xl text-base font-semibold leading-relaxed text-[#303A43] sm:text-lg"
           >
-            Creating remarkable spaces and meaningful developments for
-            generations to come.
+            {content.description}
           </p>
 
           <div data-hero-cta className="mt-6 sm:mt-7">
             <a
-              href="#projects"
+              href={content.ctaHref}
               onClick={handleExploreClick}
               className="group inline-flex min-h-[44px] max-w-full items-center justify-center gap-2 rounded-full border border-[#C6A46A]/80 bg-[#102B4C] px-5 py-3 text-[clamp(0.7rem,0.9vw,0.75rem)] font-semibold uppercase tracking-[0.16em] text-[#F8F6F1] shadow-[0_10px_24px_-8px_rgba(16,43,76,0.35)] transition-all duration-300 hover:-translate-y-[2px] hover:border-[#B79A6B] hover:bg-[#B79A6B] hover:text-[#102A4C] hover:shadow-[0_14px_28px_-8px_rgba(16,43,76,0.28)] sm:gap-2.5 sm:px-6 sm:py-3.5 sm:tracking-[0.18em]"
             >
-              <span>EXPLORE PROJECTS</span>
+              <span>{content.ctaLabel}</span>
               <ArrowUpRight
                 className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"

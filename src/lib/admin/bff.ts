@@ -1,7 +1,35 @@
 import 'server-only';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { NextResponse } from 'next/server';
 import type { AdminUserProfile } from './types';
+
+export function isHttpsRequest(request?: Request, headerStore?: Headers): boolean {
+  if (process.env.COOKIE_SECURE === 'true') return true;
+  if (process.env.COOKIE_SECURE === 'false') return false;
+
+  if (request) {
+    const forwardedProto = request.headers
+      .get('x-forwarded-proto')
+      ?.split(',')[0]
+      ?.trim()
+      .toLowerCase();
+    if (forwardedProto) return forwardedProto === 'https';
+    return request.url.startsWith('https://');
+  }
+
+  if (headerStore) {
+    const forwardedProto = headerStore
+      .get('x-forwarded-proto')
+      ?.split(',')[0]
+      ?.trim()
+      .toLowerCase();
+    if (forwardedProto) return forwardedProto === 'https';
+    const origin = headerStore.get('origin') || headerStore.get('referer') || '';
+    return origin.startsWith('https://');
+  }
+
+  return false;
+}
 
 export const ACCESS_COOKIE_NAME = 'skd_access_token';
 export const REFRESH_COOKIE_NAME = 'skd_refresh_token';
@@ -54,9 +82,10 @@ function parseBackendCookies(headers: Headers): ParsedCookie[] {
 export function applyBackendCookies(
   res: NextResponse,
   backendHeaders: Headers,
+  options?: { secure?: boolean },
 ): ParsedCookie[] {
   const parsed = parseBackendCookies(backendHeaders);
-  const isProd = process.env.NODE_ENV === 'production';
+  const secure = options?.secure ?? false;
 
   for (const cookie of parsed) {
     if (!cookie.value || cookie.maxAge === 0) {
@@ -65,7 +94,7 @@ export function applyBackendCookies(
       res.cookies.set(cookie.name, cookie.value, {
         httpOnly: true,
         sameSite: 'lax',
-        secure: isProd,
+        secure,
         path: '/',
         ...(cookie.maxAge !== undefined ? { maxAge: cookie.maxAge } : {}),
       });
@@ -150,7 +179,10 @@ export async function proxyAuthenticatedRequest(
   const nextRes = NextResponse.json(data, { status: backendRes.status });
 
   if (refreshHeaders) {
-    applyBackendCookies(nextRes, refreshHeaders);
+    const reqHeaders = await headers().catch(() => undefined);
+    applyBackendCookies(nextRes, refreshHeaders, {
+      secure: isHttpsRequest(undefined, reqHeaders),
+    });
   }
 
   return nextRes;
@@ -227,7 +259,10 @@ export async function proxyAuthenticatedMultipart(
   const nextRes = NextResponse.json(data, { status: backendRes.status });
 
   if (refreshHeaders) {
-    applyBackendCookies(nextRes, refreshHeaders);
+    const reqHeaders = await headers().catch(() => undefined);
+    applyBackendCookies(nextRes, refreshHeaders, {
+      secure: isHttpsRequest(undefined, reqHeaders),
+    });
   }
 
   return nextRes;

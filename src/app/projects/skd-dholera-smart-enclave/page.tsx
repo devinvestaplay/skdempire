@@ -14,21 +14,46 @@ import {
   getMergedDholeraProject,
   getMergedRelatedProjects,
 } from "@/lib/cms/projects";
+import {
+  JsonLd,
+  buildProjectStructuredData,
+} from "@/components/seo/JsonLd";
+import {
+  buildPageMetadata,
+  fetchPublicSeo,
+  resolveProductionBaseUrl,
+} from "@/lib/cms/seo";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "SKD Dholera Smart Enclave | SKD Empire",
-  },
-  description:
-    "Explore SKD Dholera Smart Enclave and discover Dholera SIR planning, infrastructure, connectivity, and regional development highlights.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata("skd-dholera-smart-enclave", {
+    routePath: "/projects/skd-dholera-smart-enclave",
+    title: "SKD Dholera Smart Enclave | SKD Empire",
+    description:
+      "Explore SKD Dholera Smart Enclave and discover Dholera SIR planning, infrastructure, connectivity, and regional development highlights.",
+    absoluteTitle: true,
+  });
+}
 
 export default async function DholeraSmartEnclavePage() {
-  const { project, cmsDocuments } = await getMergedDholeraProject();
+  const [{ project, cmsDocuments }, seo] = await Promise.all([
+    getMergedDholeraProject(),
+    fetchPublicSeo(),
+  ]);
   const relatedProjects = await getMergedRelatedProjects(project.slug, 2);
+  const baseUrl = resolveProductionBaseUrl(seo.global.canonicalUrl);
 
   return (
     <article className="bg-bg-primary">
+      <JsonLd
+        data={buildProjectStructuredData({
+          baseUrl,
+          name: project.name,
+          slug: project.slug,
+          description: project.description,
+          location: project.location,
+          imageUrl: project.coverImage,
+        })}
+      />
       {/* Redesigned Panoramic Hero Section */}
       <DholeraDetailHero />
 

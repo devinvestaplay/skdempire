@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { applyBackendCookies, getCmsBackendUrl } from '@/lib/admin/bff';
+import { applyBackendCookies, getCmsBackendUrl, isHttpsRequest } from '@/lib/admin/bff';
 
 export async function POST(request: Request): Promise<NextResponse> {
   let payload: unknown;
@@ -24,7 +24,9 @@ export async function POST(request: Request): Promise<NextResponse> {
     const response = NextResponse.json(data, { status: backendRes.status });
 
     if (backendRes.ok) {
-      applyBackendCookies(response, backendRes.headers);
+      applyBackendCookies(response, backendRes.headers, {
+        secure: isHttpsRequest(request),
+      });
     }
 
     return response;

@@ -1,9 +1,15 @@
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TestimonialCard } from "@/components/cards/TestimonialCard";
-import { TESTIMONIALS } from "@/data/testimonials";
+import { getMergedTestimonials } from "@/lib/cms/testimonials";
 
-export function TestimonialsSection() {
+export async function TestimonialsSection() {
+  const testimonials = await getMergedTestimonials();
+
+  if (testimonials.length === 0) {
+    return null;
+  }
+
   return (
     <section
       id="testimonials"
@@ -21,7 +27,7 @@ export function TestimonialsSection() {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-10">
-          {TESTIMONIALS.map((item) => (
+          {testimonials.map((item) => (
             <TestimonialCard key={item.id} item={item} />
           ))}
         </div>

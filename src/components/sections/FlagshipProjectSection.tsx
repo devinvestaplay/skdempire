@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { FlagshipResidencesTrack } from "@/components/sections/FlagshipResidencesTrack";
 import { getMergedFlagshipResidences } from "@/lib/cms/projects";
@@ -25,9 +27,18 @@ export async function FlagshipProjectSection() {
             </h2>
           </div>
 
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#777168]">
-            {residences.length} Featured Projects
-          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#777168]">
+              {residences.length} Featured Projects
+            </p>
+            <Link
+              href="/upcoming-projects"
+              className="inline-flex items-center gap-2 rounded-full bg-[#292B29] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF8F3] transition-colors duration-300 hover:bg-[#B79A6B] hover:text-[#292B29]"
+            >
+              <span>See More</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
         <FlagshipResidencesTrack residences={residences} />

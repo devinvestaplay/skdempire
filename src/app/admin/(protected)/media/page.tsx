@@ -1,10 +1,5 @@
-import { ModulePlaceholder } from '@/components/admin/ModulePlaceholder';
+import { MediaLibraryManager } from '@/components/admin/MediaLibraryManager';
 
 export default function AdminMediaPage() {
-  return (
-    <ModulePlaceholder
-      title="Media Library"
-      description="Centralized media asset uploads and cross-site sharing will be implemented in a future phase."
-    />
-  );
+  return <MediaLibraryManager />;
 }

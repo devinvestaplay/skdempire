@@ -3,15 +3,23 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
-import { HERO_PROJECTS } from "@/data/heroProjects";
+import { HERO_PROJECTS, type HeroProject } from "@/data/heroProjects";
 import { useHeroScrollAnimation } from "@/hooks/useHeroScrollAnimation";
 import { HeroBackgroundVideo } from "@/components/hero/HeroBackgroundVideo";
 import { HeroIntro } from "@/components/hero/HeroIntro";
 import { HeroProjectCard } from "@/components/hero/HeroProjectCard";
 import { HeroProgressIndicator } from "@/components/hero/HeroProgressIndicator";
 import { Container } from "@/components/ui/Container";
+import type { HeroIntroContent } from "@/components/hero/HeroIntro";
 
-export function HeroSection() {
+export function HeroSection({
+  heroIntro,
+  projects = HERO_PROJECTS,
+}: {
+  heroIntro?: HeroIntroContent;
+  projects?: HeroProject[];
+} = {}) {
+  const heroProjects = projects.slice(0, 3);
   const heroRef = useRef<HTMLElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
@@ -33,10 +41,10 @@ export function HeroSection() {
       >
         <HeroBackgroundVideo />
         <div className="relative z-30 pt-32 pb-20">
-          <HeroIntro />
+          <HeroIntro content={heroIntro} />
           <Container className="mt-12">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {HERO_PROJECTS.map((project) => (
+              {heroProjects.map((project) => (
                 <div
                   key={project.id}
                   className="relative rounded-[8px] border border-[#E5DED2] bg-[#FAF8F3] p-7 text-[#292B29] shadow-[0_20px_50px_-12px_rgba(41,43,41,0.18)]"
@@ -90,10 +98,10 @@ export function HeroSection() {
         <HeroBackgroundVideo />
 
         {/* Layer 4: Initial Hero Introduction */}
-        <HeroIntro introRef={introRef} />
+        <HeroIntro introRef={introRef} content={heroIntro} />
 
         {/* Layer 5: Sequential Delivered Project Panels */}
-        {HERO_PROJECTS.map((project, index) => (
+        {heroProjects.map((project, index) => (
           <HeroProjectCard
             key={project.id}
             project={project}
@@ -107,7 +115,7 @@ export function HeroSection() {
         {/* Layer 6: Minimal Scroll Progress Indicator */}
         <HeroProgressIndicator
           activeIndex={activeIndex}
-          total={HERO_PROJECTS.length}
+          total={heroProjects.length}
           progressRef={progressRef}
         />
       </div>
